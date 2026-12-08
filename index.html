@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Torhüterin Trainingsplan</title>
+<meta name="claude:search" content="Mobile Trainings-App für eine Handball-Torhüterin mit Wochenplänen für Samstags- und Sonntagsspiele, Schulterplänen, Beinkraft, Rumpf und Schnelligkeit. Man sieht die Einheit des Tages, hakt Sätze ab und nutzt einen Pausentimer. Dazu ein Tagesplan für die Weihnachtspause und Ideen für Pausen im Hallentraining. Schlichte Optik in Weiß mit dezenten Farben je Trainingsart.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Torwart-Plan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbfbf9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: knapp und ruhig, wie ein Trainerzettel
+   IDEA: schlichte App, nichts lenkt von der Einheit ab
+   PICTURE: die Einheit des Tages groß, mit abhakbaren Satz-Punkten
+   COLOUR and TYPE: Weiß und Grau, dezente Farbe je Trainingsart, Blau für Aktionen; Barlow
+   LAYOUT: App-Shell, eine Spalte, Tab-Leiste unten, Vollbild-Ansicht fürs Training */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#111215);--panel:light-dark(#fff,#1b1d22);--line:light-dark(#e4e2dc,#2c2f36);--ink:light-dark(#15171c,#f1f1ee);--mute:light-dark(#62656d,#a2a5ad);--red:light-dark(#2f6fdb,#4f8cf0);--redsoft:light-dark(#f1f1ef,#24262b);--cs:light-dark(#2f6fdb,#6ea2ff);--cb:light-dark(#d4691a,#f3a25c);--cr:light-dark(#7b4fd6,#ad8bf5);--cq:light-dark(#0f8f87,#4fd1c5);--cg:light-dark(#d33b3b,#ff7676);--ch:light-dark(#a87c00,#f0c443);--cz:light-dark(#858991,#8f939b);--ci:light-dark(#c2417a,#f07bb0);--ok:light-dark(#1f7a4d,#4fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Barlow,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-top:env(safe-area-inset-top);background:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px}
+.top h1{font-size:22px;letter-spacing:.01em}
+.top span{font-size:14px;color:var(--mute)}
+</style>
+<header>
+  <div class="wrap top"><h1>Torwart-Plan</h1><span id="dateLbl"></span></div>
+</header>
+
+<style>
+.view{display:none;padding-bottom:24px}.view.on{display:block}
+.hero{position:relative;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c,var(--line));border-radius:18px;padding:20px 20px 18px;margin-top:8px;overflow:hidden}
+.kick{font-size:14px;color:var(--c,var(--mute));font-weight:600}
+.hero h2{font-size:clamp(28px,7vw,36px);margin:6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--mute)) 14%,transparent);color:var(--c,var(--ink))}
+.chip.g{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.note{font-size:15px;margin:8px 0 0;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:600;font-size:17px;margin-top:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin:14px 0 4px}
+.seg button{min-height:44px;border:0;background:transparent;border-radius:9px;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.sec{margin:26px 0 8px;font-size:24px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:14px;padding:12px 14px;min-height:64px}
+.row .d{font-size:20px;font-weight:600;line-height:1}
+.row .d small{display:block;font-family:Barlow;font-size:12px;font-weight:500;color:var(--mute);margin-top:3px}
+.row b{display:block;font-weight:600;line-height:1.25}
+.row .s{font-size:14px;color:var(--mute);line-height:1.3}
+.row .k{font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
+.row.today{border-color:var(--red);border-left-color:var(--c,var(--red));background:color-mix(in srgb,var(--red) 6%,var(--panel))}
+.row .d{color:var(--c,var(--ink))}
+.row.rest{opacity:.75}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;width:100%;background:none;border:0;text-align:left;padding:0}
+.box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center}
+.check.done .box{background:var(--ok);border-color:var(--ok)}
+.check.done .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.tbl td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}
+</style>
+<main class="wrap">
+  <section class="view on" id="v-heute"></section>
+  <section class="view" id="v-woche"></section>
+  <section class="view" id="v-pause"></section>
+  <section class="view" id="v-halle"></section>
+  <section class="view" id="v-info"></section>
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{border:0;background:none;min-height:60px;font-size:13px;font-weight:600;color:var(--mute);display:grid;place-items:center;gap:2px;padding:6px 0}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--red)}
+</style>
+<nav><div class="in">
+  <button data-v="heute" class="on"><svg viewBox="0 0 24 24"><path d="M4 20V5h16v15"/><path d="M4 9h16M8 5v15M12 5v15M16 5v15"/></svg>Heute</button>
+  <button data-v="woche"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woche</button>
+  <button data-v="pause"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg>Pause</button>
+  <button data-v="halle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg>Halle</button>
+  <button data-v="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Infos</button>
+</div></nav>
+
+<style>
+#ov{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;display:none;padding-top:env(safe-area-inset-top);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#ov.on{display:block}
+.ovtop{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.ovbar{display:flex;align-items:center;gap:10px;padding:8px 0}
+.back{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:22px;line-height:1}
+.prog{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.pct{font-weight:600;font-size:14px;width:44px;text-align:right}
+.ovh{font-size:clamp(26px,7vw,34px);margin:16px 0 4px}
+.mod{margin-top:22px}
+.mod h3{font-size:21px;margin-bottom:8px;padding-left:10px;border-left:4px solid var(--c,var(--line));display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mod h3 small{font-family:Barlow;font-size:13px;color:var(--mute);font-weight:500}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.ex.fin{border-color:var(--ok)}
+.exh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.exh b{font-weight:600;line-height:1.25}
+.exh span{font-weight:600;white-space:nowrap;color:var(--c,var(--mute));font-size:15px}
+.ex p{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.35}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-weight:600;font-size:15px;color:var(--mute)}
+.dot.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.timer{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:11;display:none}
+#ov.on~.timer{display:block}
+.timer .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.tclock{font-size:30px;font-weight:600;min-width:84px;font-variant-numeric:tabular-nums}
+.tclock.run{color:var(--red)}
+.tb{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600}
+.tb.stop{flex:none;width:48px}
+</style>
+<section id="ov" aria-modal="true" role="dialog"></section>
+<div class="timer"><div class="in">
+  <div class="tclock" id="tclock">0:00</div>
+  <button class="tb" data-t="60">60 s</button><button class="tb" data-t="90">90 s</button><button class="tb" data-t="120">2 min</button><button class="tb stop" data-t="0" aria-label="Timer stoppen">✕</button>
+</div></div>
+
+<script>
+{
+const M={
+wS:{t:'Aufwärmen Schulter',d:'8 min',ex:[['Spinningbike oder Laufband locker',1,'3 min'],['Band Pull-Aparts',2,'15','Band auf Brusthöhe auseinanderziehen'],['Außenrotation mit Band',2,'12 / Seite','Ellbogen am Körper, Unterarm nach außen'],['Y-T-W in Bauchlage',1,'je 8','auf der Bank oder dem Boden, ohne Gewicht']]},
+sA:{t:'Schulterplan A',d:'Pause 60 s',ex:[['Kurzhantel-Bankdrücken',3,'8–10','Ellbogen ca. 45° zum Körper'],['Einarmiges KH-Rudern',3,'10 / Seite','auf der Bank abgestützt'],['Face Pulls',3,'15','Zuhause: Terraband an der Klimmzugstange · Gym: Kabelzug mit Seil'],['Latzug',3,'10–12','Zuhause: Band über die Klimmzugstange, kniend ziehen · Gym: Latzugmaschine'],['Butterfly',3,'12','Zuhause: KH-Flys leicht, Arme nur bis Schulterhöhe · Gym: Maschine'],['Schulterdrücken sitzend',3,'10','Kurzhanteln'],['Seitheben',3,'12–15','leichte Kurzhanteln, bis Schulterhöhe'],['Bizeps-Curls + Trizeps-Overhead',3,'12','Supersatz, direkt hintereinander']]},
+sB:{t:'Schulterplan B',d:'Pause 60 s',ex:[['Liegestütz',3,'8–15','zu schwer: Hände auf die Box · zu leicht: Hände auf den Bosu'],['Langhantel-Rudern vorgebeugt',3,'10','Rücken gerade, Stange zum Bauchnabel'],['Face Pulls',3,'15','Terraband · Gym: Kabelzug'],['Latzug / Klimmzug',3,'6–8','Klimmzug mit Band oder 5 s Ablassen · Gym: Latzug · nur schmerzfrei'],['Butterfly',3,'12','KH-Flys · Gym: Maschine'],['Schulterdrücken stehend',3,'10','Bauch fest'],['Seitheben',3,'15','2 s Absenken'],['Hammer-Curls + Trizeps am Band',3,'12','Supersatz'],['KB Bottom-up Hold',3,'20 s / Seite','leichte Kettlebell kopfüber, Arm 90°']]},
+wB:{t:'Aufwärmen Beine',d:'10 min',ex:[['Spinningbike',1,'5 min','letzte Minute zügig'],['Seilspringen',1,'1 min'],['Ausfallschritte mit Drehung, seitliche Ausfallschritte, Beinpendel',1,'je 8 / Seite'],['Box Jumps niedrig',2,'3']]},
+bS:{t:'Sprünge',d:'Pause 60–90 s',ex:[['Box Jumps',4,'4','maximal hoch, leise landen, heruntersteigen'],['Skater Jumps',3,'5 / Seite','weit zur Seite, Landung 2 s halten'],['Goblet-Hocksprung',3,'5','leichte KB (8–12 kg) vor der Brust, maximal hoch']]},
+bK:{t:'Kraft Beine',d:'Pause 90–120 s',ex:[['Langhantel-Kniebeuge',4,'5','schwer, saubere Technik · Einstieg: Goblet Squat'],['Bulgarian Split Squat',3,'8 / Seite','Kurzhanteln, hinterer Fuß auf der Bank'],['Rumänisches Kreuzheben',3,'8','Langhantel, Rücken gerade'],['Kettlebell Swings',3,'12','explosiv aus der Hüfte'],['Cossack Squat',2,'6 / Seite','leichte KB, für die Grätsche'],['Copenhagen Plank',3,'20 s / Seite','oberes Bein auf der Bank · Einstieg mit Knie'],['Beinbeuger',2,'10','3 s langsam ablassen'],['Beinstrecker',2,'12'],['Einbeiniges Wadenheben',3,'12 / Seite','auf Stufe oder Box-Kante']]},
+sp:{t:'Schnelligkeit & Fußarbeit',d:'12–15 min',ex:[['Seilspringen schnell',4,'20 s','40 s Pause, beidbeinig und Laufschritt'],['Box Toe Taps',3,'15 s','Fußspitzen abwechselnd auf die Box'],['Miniband-Seitschritte',3,'6 m / Richtung','tief in Torwartstellung'],['Reaktionsstarts',6,'1×','auf Signal links/rechts ausfallen · oder Tennisball an die Wand'],['Bosu-Landungen',3,'5 / Seite','einbeinig landen, 2 s stabil']]},
+rA:{t:'Rumpfzirkel A',d:'3 Runden',ex:[['Ab Roller',3,'8','nur so weit, wie der Rücken gerade bleibt'],['Pallof Press mit Band',3,'10 / Seite','nicht mitdrehen'],['Seitstütz mit Hüftheben',3,'10 / Seite'],['Dead Bug',3,'10 / Seite','langsam']]},
+rB:{t:'Rumpfzirkel B',d:'3 Runden',ex:[['Band-Woodchop explosiv',3,'8 / Seite','schnell wegdrehen, langsam zurück · Alternative: Landmine-Rotation'],['Unterarmstütz auf dem Bosu',3,'30–45 s','ohne Bosu: am Boden'],['Reverse Crunch',3,'12','Becken abheben'],['KB Suitcase Carry',3,'20 m / Seite','schwere KB, aufrecht gehen']]},
+akt:{t:'Aktivierung Spieltag',d:'15 min',ex:[['Spinningbike locker',1,'5 min'],['Beinpendel, Hüftöffner, seitliche Ausfallschritte',1,'je 6 / Seite'],['Seilspringen',3,'20 s'],['Box Jumps niedrig',3,'3'],['Schnelle Seitschritte in Torwartstellung',2,'4'],['Pull-Aparts + Außenrotation',1,'je 15']]},
+reg:{t:'Regeneration',d:'15–20 min',ex:[['Spinning oder Stepper locker',1,'15–20 min','so locker, dass man sich unterhalten kann'],['Dehnen: Hüftbeuger, Adduktoren, Beinrückseite, Brust',2,'30 s je']]},
+loc:{t:'Locker',d:'45 min',ex:[['Spinning locker',1,'30 min'],['Mobility',1,'15 min','Hüfte, Adduktoren, Brustwirbelsäule']]},
+mob:{t:'Mobility',d:'15 min',ex:[['Mobility',1,'15 min','Hüfte, Adduktoren, Brustwirbelsäule']]},
+i6:{t:'Intervalle (Laufband/Rad)',d:'15 min',ex:[['30 s schnell / 90 s locker',6,'30 s']]},
+iL:{t:'Laufband-Intervalle',d:'20 min',ex:[['30 s zügig bei 6–8 % Steigung / 90 s gehen',8,'30 s']]},
+i10:{t:'Spinning-Intervalle',d:'25 min',ex:[['30 s schnell / 90 s locker',10,'30 s']]},
+hB:{t:'Beine Hotel-Gym',d:'Pause 90 s',ex:[['Hocksprünge',4,'5','maximal hoch'],['Skater Jumps',3,'5 / Seite','Landung 2 s halten'],['Goblet Squat',4,'8','schwerste Kurzhantel, 3 s runter'],['Bulgarian Split Squat',3,'8 / Seite','Fuß auf einer Bank'],['Rumänisches Kreuzheben KH',3,'10'],['Copenhagen Plank',3,'20 s / Seite','an einer Bank'],['Beinbeuger / Beinstrecker',2,'12','falls vorhanden']]},
+fS:{t:'Schulterplan Familie',d:'Band + KB',ex:[['Liegestütz',3,'8–15','zu leicht: Füße auf Stuhl/Sofa'],['Einarmiges KB-Rudern',3,'10 / Seite','Hand auf einem Stuhl'],['Face Pulls am Band',3,'15','Band an Tür oder Geländer, Gesichtshöhe'],['Band-Latzug',3,'12','Band oben an der Tür, kniend'],['Band-Flys (Butterfly)',3,'12','Band hinter dem Rücken befestigt'],['KB-Schulterdrücken einarmig',3,'10 / Seite'],['Seitheben mit Band',3,'15','Band unter dem Fuß'],['KB-Curls + Trizeps am Band',3,'12','Supersatz']]},
+fB:{t:'Beine Familie',d:'Pause 90 s',ex:[['Hocksprünge',4,'5','maximal hoch'],['Skater Jumps',3,'5 / Seite'],['KB Goblet Squat',4,'10','3 s runter, 1 s Pause unten'],['Bulgarian Split Squat mit KB',3,'10 / Seite','Fuß auf Stuhl oder Sofa'],['Einbeiniges Kreuzheben KB',3,'8 / Seite'],['Kettlebell Swings',4,'15'],['Copenhagen Plank am Sofa',3,'20 s / Seite'],['Einbeiniges Wadenheben',3,'15 / Seite','Treppenstufe']]},
+fR:{t:'Rumpf Familie',d:'3 Runden',ex:[['Ab Roller',3,'8–10'],['KB Suitcase Carry',3,'20 m / Seite'],['Seitstütz mit Hüftheben',3,'10 / Seite'],['Dead Bug',3,'10 / Seite'],['Pallof Press mit Band',3,'10 / Seite']]},
+fK:{t:'Fußarbeit kurz',d:'10 min',ex:[['Seilspringen',4,'20 s'],['Miniband-Seitschritte',3,'6 m / Richtung']]},
+rk:{t:'Reaktion',d:'5 min',ex:[['Tennisball an die Wand, andere Hand fängt',3,'20 s'],['Reaktionsstarts',6,'1×']]}
+};
+const HB={t:'Handballtraining',k:'hb',m:['wS'],n:'Vorher 5 min Schulter-Aufwärmen mit Band. Ideen für Pausen im Tab „Halle“.'};
+const W={
+sat:{Mo:{t:'Beine: Kraft & Explosivität',m:['wB','bS','bK','rA']},Di:HB,Mi:{t:'Schulter A + Schnelligkeit',m:['sp','wS','sA','rB']},Do:HB,Fr:{t:'Ruhetag',k:'rest',m:['mob'],n:'Optional 10 min Mobility oder ein Spaziergang.'},Sa:{t:'Spiel',k:'game',m:['akt'],n:'Aktivierung morgens oder 3–4 h vor dem Spiel. Danach normales Torwart-Aufwärmen in der Halle.'},So:{t:'Regeneration + Schulter B',m:['reg','wS','sB'],n:'Schulterplan B mit ca. 70 % der normalen Gewichte.'}},
+sun:{Mo:{t:'Schulter A + Rumpf',m:['reg','wS','sA','rA'],n:'Regeneration 15 min, die Beine sind vom Spiel noch müde.'},Di:HB,Mi:{t:'Beine: Kraft & Explosivität',m:['wB','bS','bK'],n:'Morgen ist Training: bei Kniebeuge und Kreuzheben je 1 Satz weniger, nichts bis an die Grenze.'},Do:HB,Fr:{t:'Schulter B + Schnelligkeit',m:['sp','wS','sB','rB']},Sa:{t:'Ruhetag',k:'rest',m:['mob'],n:'Optional 10 min Mobility.'},So:{t:'Spiel',k:'game',m:['akt'],n:'Aktivierung morgens oder 3–4 h vor dem Spiel.'}}
+};
+const FREE={t:'Frei',k:'rest',m:[]};
+const P={
+'2026-12-17':{p:'Zuhause',t:'Locker',m:['loc']},
+'2026-12-18':{p:'Zuhause',t:'Beine: Kraft & Explosivität',m:['wB','bS','bK','rA']},
+'2026-12-19':{p:'Anreise Köln',...FREE},
+'2026-12-20':{p:'Hotel-Gym',t:'Schulter A (Gym) + Rumpf B',m:['wS','sA','rB'],n:'Gym-Variante: Latzug, Butterfly und Face Pulls an Maschine/Kabelzug. Unterarmstütz ohne Bosu.'},
+'2026-12-21':{p:'Hotel-Gym',t:'Beine + Intervalle',m:['hB','i6']},
+'2026-12-22':{p:'Hotel / Reise',t:'Schulter B kurz (optional)',m:['wS','sB:2'],n:'Nur wenn es zeitlich passt. Sonst morgen die Familien-Version nachholen.'},
+'2026-12-23':{p:'Familie',t:'Laufband-Intervalle + Rumpf',m:['iL','fR']},
+'2026-12-24':{p:'Familie',...FREE,n:'Feiertage frei, ohne schlechtes Gewissen.'},
+'2026-12-25':{p:'Familie',...FREE,n:'Feiertage frei, ohne schlechtes Gewissen.'},
+'2026-12-26':{p:'Familie',...FREE,n:'Feiertage frei, ohne schlechtes Gewissen.'},
+'2026-12-27':{p:'Familie',t:'Schulter + Fußarbeit',m:['wS','fS','fK']},
+'2026-12-28':{p:'Familie',t:'Beine + Rumpf',m:['fB','fR']},
+'2026-12-29':{p:'Rückreise',...FREE},
+'2026-12-30':{p:'Zuhause',t:'Schulter B + Schnelligkeit',m:['sp','wS','sB']},
+'2026-12-31':{p:'Zuhause',t:'Intervalle + Rumpf A',m:['i10','rA']},
+'2027-01-01':{p:'Zuhause',...FREE},
+'2027-01-02':{p:'Zuhause',t:'Beine – Schwerpunkt Sprünge',m:['wB','bS','bK:2'],n:'Kraftübungen nur je 2 Sätze.'},
+'2027-01-03':{p:'Zuhause',t:'Schulter A leicht + Reaktion',m:['wS','sA','rk'],n:'Leichtes Gewicht. Danach geht es wieder ins Training.'}
+};
+const COL={wS:'cs',sA:'cs',sB:'cs',fS:'cs',wB:'cb',bS:'cb',bK:'cb',hB:'cb',fB:'cb',rA:'cr',rB:'cr',fR:'cr',sp:'cq',fK:'cq',rk:'cq',akt:'cq',reg:'cz',loc:'cz',mob:'cz',i6:'ci',iL:'ci',i10:'ci'};
+const col=id=>`var(--${COL[id]||'cz'})`;
+const sCol=s=>s.k==='game'?'var(--cg)':s.k==='hb'?'var(--ch)':s.k==='rest'?'var(--cz)':col(((s.m.find(x=>!/^w/.test(x))||s.m[0]||'')).split(':')[0]);
+const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'],WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const MON=['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'];
+let S={plan:'sat',done:{},pack:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('tp-v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tp-v1',JSON.stringify(S))}catch(e){}};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=new Date(),TK=iso(today),TWD=WD[today.getDay()];
+document.getElementById('dateLbl').textContent=`${TWD}, ${today.getDate()}. ${MON[today.getMonth()]}`;
+const mods=s=>s.m.map(x=>{const[id,n]=x.split(':');return{id,o:n?+n:0,...M[id]}});
+const sessionFor=d=>{const k=iso(d);if(P[k])return{...P[k],id:'p'+k};const w=WD[d.getDay()];return{...W[S.plan][w],id:S.plan+w}};
+const chips=s=>mods(s).map(m=>`<span class="chip" style="--c:${col(m.id)}">${m.t}</span>`).join('');
+const kindLbl=s=>s.k==='game'?'Spiel':s.k==='hb'?'Halle':s.k==='rest'?'Ruhe':'Kraft';
+
+function renderHeute(){
+  const s=sessionFor(today),tm=new Date(today);tm.setDate(tm.getDate()+1);const n=sessionFor(tm);
+  const inPause=!!P[TK];
+  document.getElementById('v-heute').innerHTML=`
+  ${inPause?'':`<div class="seg" role="group" aria-label="Spieltag"><button data-plan="sat" class="${S.plan==='sat'?'on':''}">Spiel am Samstag</button><button data-plan="sun" class="${S.plan==='sun'?'on':''}">Spiel am Sonntag</button></div>`}
+  <div class="hero" style="--c:${sCol(s)}">
+    <div class="kick">Heute · ${inPause?P[TK].p:kindLbl(s)}</div>
+    <h2>${s.t}</h2>
+    <div class="chips">${chips(s)}</div>
+    ${s.n?`<p class="note">${s.n}</p>`:''}
+    ${s.m.length?`<button class="btn" data-open="${iso(today)}">${s.k==='hb'?'Schulter-Aufwärmen öffnen':'Training starten'}</button>`:''}
+    ${s.k==='hb'?`<button class="btn ghost" data-go="halle">Pausen-Ideen</button>`:''}
+  </div>
+  <h3 class="sec">Morgen</h3>
+  <button class="row" style="--c:${sCol(n)}" data-open="${iso(tm)}"><span class="d">${WD[tm.getDay()]}<small>${tm.getDate()}.${tm.getMonth()+1}.</small></span><span><b>${n.t}</b><span class="s">${P[iso(tm)]?P[iso(tm)].p:mods(n).map(m=>m.t).join(' · ')}</span></span><span class="k">${kindLbl(n)}</span></button>`;
+}
+function renderWoche(){
+  const base=new Date(today);base.setDate(base.getDate()-((today.getDay()+6)%7));
+  const rows=DAYS.map((w,i)=>{const s=W[S.plan][w],d=new Date(base);d.setDate(base.getDate()+i);
+    return `<button class="row ${s.k||''} ${w===TWD?'today':''}" style="--c:${sCol(s)}" data-week="${w}"><span class="d">${w}<small>${d.getDate()}.${d.getMonth()+1}.</small></span><span><b>${s.t}</b><span class="s">${s.k==='hb'?'Schulter-Aufwärmen vorher':mods(s).map(m=>m.t).join(' · ')}</span></span><span class="k">${kindLbl(s)}</span></button>`}).join('');
+  document.getElementById('v-woche').innerHTML=`
+  <div class="seg" role="group" aria-label="Spieltag"><button data-plan="sat" class="${S.plan==='sat'?'on':''}">Spiel am Samstag</button><button data-plan="sun" class="${S.plan==='sun'?'on':''}">Spiel am Sonntag</button></div>
+  <p class="note">Schulterplan zweimal pro Woche, eine schwere Beineinheit, Ruhetag vor dem Spiel.</p>
+  <div class="chips">${[['cs','Schulter'],['cb','Beine'],['cr','Rumpf'],['cq','Schnelligkeit'],['ch','Halle'],['cg','Spiel'],['cz','Ruhe']].map(x=>`<span class="chip" style="--c:var(--${x[0]})">${x[1]}</span>`).join('')}</div>
+  <div class="list" style="margin-top:12px">${rows}</div>
+  <h3 class="sec">Alle Einheiten</h3>
+  <div class="list">${['sA','sB','wB:bS:bK','sp','rA','rB','akt','reg'].map(k=>{const ids=k.split(':');return `<button class="row" style="--c:${col(ids[ids.length-1])}" data-mods="${k}"><span class="d" style="font-size:18px">${ids.length>1?'B':k==='sA'?'A':k==='sB'?'B':'·'}</span><span><b>${ids.length>1?'Beine komplett':M[ids[0]].t}</b><span class="s">${ids.length>1?'Aufwärmen · Sprünge · Kraft':M[ids[0]].ex.length+' Übungen · '+M[ids[0]].d}</span></span><span class="k">›</span></button>`}).join('')}</div>`;
+}
+const PACK=['Terrabänder','Miniband','Sprungseil','Tennisball'];
+function renderPause(){
+  const rows=Object.keys(P).map(k=>{const s=P[k],d=parse(k);
+    return `<button class="row ${s.k||''} ${k===TK?'today':''}" style="--c:${sCol(s)}" data-open="${k}"><span class="d">${WD[d.getDay()]}<small>${d.getDate()}.${d.getMonth()+1}.</small></span><span><b>${s.t}</b><span class="s">${s.p}</span></span><span class="k">${s.m.length?'›':''}</span></button>`}).join('');
+  document.getElementById('v-pause').innerHTML=`
+  <h2 class="sec" style="margin-top:14px">Weihnachtspause</h2>
+  <p class="note">Köln 19.–22.12. mit Hotel-Gym, Familie 22.–29.12. mit Ab Roller, Kettlebell und Laufband. Die letzten 2 Tage vor dem ersten Handballtraining keine schwere Beineinheit.</p>
+  <div class="card" style="margin:14px 0"><h3>In den Koffer</h3>${PACK.map((p,i)=>`<button class="check ${S.pack[i]?'done':''}" data-pack="${i}"><span class="box"></span>${p}</button>`).join('')}</div>
+  <div class="list">${rows}</div>`;
+}
+function renderHalle(){
+  const blk=[['Schulter (Band)','Face Pulls 2 × 15 · Außenrotation 2 × 12 / Seite · Seitheben mit Band 2 × 15 · Y-T-W stehend je 8'],['Rumpf','Pallof Press 2 × 10 / Seite · Seitstütz 2 × 30 s · Unterarmstütz mit Schulterantippen 2 × 10 · Dead Bug 2 × 10'],['Fußarbeit & Reaktion','Miniband-Seitschritte 3 × 6 m · schnelle Füße über eine Hallenlinie 4 × 10 s · Tennisball-Wandfangen 3 × 20 s'],['Beweglichkeit','Seitliche Ausfallschritte, Hüftöffner, tiefe Hocke mit Drehung, Brustwirbelsäule rotieren, Grätsche aufdehnen']];
+  const mb=[['Rotationswurf gegen die Wand','2 × 8 / Seite'],['Wurf aus der Hocke nach oben/vorne','2 × 5'],['Brustpass explosiv gegen die Wand','2 × 10'],['Wandprellen in Torwartstellung, Rückprall mit Seitschritt fangen','2 × 8'],['Außenrotation in Seitlage mit leichter KH','2 × 12 / Seite'],['Suitcase Carry','2 × 20 m / Seite']];
+  document.getElementById('v-halle').innerHTML=`
+  <h2 class="sec" style="margin-top:14px">Kurze Wurfpausen</h2>
+  <div class="card"><ul>
+  <li><b>Schulter warm halten:</b> 10 Pull-Aparts, 10 Außenrotationen pro Seite</li>
+  <li><b>Fußarbeit:</b> Pfosten zu Pfosten in Torwartstellung, 3 × hin und zurück</li>
+  <li><b>Reaktion:</b> Tennisball gegen die Wand, andere Hand fängt</li>
+  <li><b>Explosiv:</b> 3–4 Ausfallbewegungen pro Seite, schnell zurück</li>
+  <li><b>Beweglichkeit:</b> Adduktoren dynamisch, Hüftöffner</li>
+  <li><b>Rumpf:</b> 20 s Seitstütz pro Seite oder 30 s Unterarmstütz</li></ul></div>
+  <h2 class="sec">Lange Pausen (5–15 min)</h2>
+  <p class="note">Einen Block wählen, bei langen Pausen zwei. Die Beine nicht müde machen.</p>
+  <div class="list" style="margin-top:10px">${blk.map((b,i)=>`<div class="card" style="border-left:5px solid var(--${['cs','cr','cq','cz'][i]})"><h3>${b[0]}</h3><div class="muted" style="font-size:15px">${b[1]}</div></div>`).join('')}</div>
+  <h2 class="sec">Medizinball & Gewichte</h2>
+  <div class="card"><p class="note" style="margin:0 0 4px">Ball 2–3 kg, explosiv, wenige Wiederholungen. Überkopf nur schmerzfrei.</p><table class="tbl">${mb.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
+  <p class="note">Vor dem Zurückgehen ins Tor: 3 explosive Ausfallschritte pro Seite. Trainingsjacke anlassen.</p>`;
+}
+function renderInfo(){
+  document.getElementById('v-info').innerHTML=`
+  <h2 class="sec" style="margin-top:14px">Grundregeln</h2>
+  <div class="card"><ul>
+  <li><b>Gewicht:</b> Am Satzende noch 2 saubere Wiederholungen im Tank. Obere Wiederholungszahl in allen Sätzen geschafft → mehr Gewicht.</li>
+  <li><b>Explosiv:</b> maximal schnell, wenige Wiederholungen. Werden Sprünge langsamer, aufhören.</li>
+  <li><b>Pausen:</b> Kraft 90–120 s, Schulter und Rumpf 45–60 s.</li>
+  <li><b>Reihenfolge:</b> Aufwärmen → Sprünge/Schnelligkeit → Kraft → Rumpf.</li>
+  <li><b>Schulter:</b> Stechender Schmerz im Gelenk = abbrechen. Kommt er wieder, zur Physio.</li>
+  <li><b>Erholung:</b> 8+ h Schlaf, nach dem Training eine eiweißreiche Mahlzeit.</li></ul></div>
+  <h2 class="sec">Wechsel zwischen den Plänen</h2>
+  <div class="card"><ul>
+  <li><b>So-Spiel → nächste Woche Sa-Spiel:</b> Mo Schulter A, Mi Beine mit halb so vielen Sprüngen + Schulter B mit je 2 Sätzen, Fr Ruhe.</li>
+  <li><b>Sa-Spiel → nächste Woche So-Spiel:</b> So nur locker bewegen, ab Montag der Sonntagsplan.</li></ul></div>
+  <h2 class="sec">Steigerung</h2>
+  <div class="card">Alle 2–3 Wochen: höhere Box oder schwerere Kettlebell beim Hocksprung, bei der Kraft mehr Gewicht.</div>
+  <p class="note">Häkchen werden nur auf diesem Gerät gespeichert.</p>`;
+}
+const ov=document.getElementById('ov');let cur=null;
+function openSession(s,key){
+  cur={s,key};drawOv();ov.classList.add('on');ov.scrollTop=0;document.body.style.overflow='hidden';
+}
+function drawOv(){
+  const{s,key}=cur;const D=S.done[key]||{};let tot=0,dn=0;
+  const html=mods(s).map((m,mi)=>`<div class="mod" style="--c:${col(m.id)}"><h3>${m.t}<small>${m.d}</small></h3>${m.ex.map((e,ei)=>{const n=m.o||e[1],c=Math.min(D[mi+'.'+ei]||0,n);tot+=n;dn+=c;
+    return `<div class="ex ${c>=n?'fin':''}"><div class="exh"><b>${e[0]}</b><span>${n>1?n+' × ':''}${e[2]}</span></div>${e[3]?`<p>${e[3]}</p>`:''}<div class="dots">${Array.from({length:n},(_,i)=>`<button class="dot ${i<c?'on':''}" data-set="${mi}.${ei}" data-i="${i}" aria-label="Satz ${i+1}">${i+1}</button>`).join('')}</div></div>`}).join('')}</div>`).join('');
+  const pct=tot?Math.round(dn/tot*100):0;
+  ov.innerHTML=`<div class="ovtop"><div class="wrap ovbar"><button class="back" data-close aria-label="Zurück">‹</button><div class="prog"><i style="width:${pct}%"></i></div><span class="pct">${pct} %</span></div></div>
+  <div class="wrap"><h2 class="ovh">${s.t}</h2>${s.n?`<p class="note">${s.n}</p>`:''}${html}
+  ${pct===100?'<p class="note" style="color:var(--ok);font-weight:600;margin-top:18px">Einheit geschafft. Stark!</p>':''}
+  <button class="btn ghost" data-reset style="margin-top:20px">Häkchen zurücksetzen</button></div>`;
+}
+function closeOv(){ov.classList.remove('on');document.body.style.overflow='';cur=null;stopT()}
+let tEnd=0,tInt=null,actx=null;const tc=document.getElementById('tclock');
+function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.6);o.start();o.stop(actx.currentTime+.6)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function tick(){const r=Math.max(0,Math.ceil((tEnd-Date.now())/1000));tc.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`;if(r===0){stopT();beep()}}
+function stopT(){clearInterval(tInt);tInt=null;tc.classList.remove('run');tc.textContent='0:00'}
+function render(){renderHeute();renderWoche();renderPause();renderHalle();renderInfo()}
+render();
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.v){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));window.scrollTo(0,0);return}
+  if(b.dataset.go){document.querySelector(`nav button[data-v="${b.dataset.go}"]`).click();return}
+  if(b.dataset.plan){S.plan=b.dataset.plan;save();render();return}
+  if(b.dataset.open){const d=parse(b.dataset.open),s=sessionFor(d);if(s.m.length)openSession(s,b.dataset.open+'|'+s.id);return}
+  if(b.dataset.week){const s=W[S.plan][b.dataset.week];openSession(s,TK+'|'+S.plan+b.dataset.week);return}
+  if(b.dataset.mods){const ids=b.dataset.mods.split(':');openSession({t:ids.length>1?'Beine komplett':M[ids[0]].t,m:ids},TK+'|x'+b.dataset.mods);return}
+  if(b.dataset.pack!==undefined){S.pack[b.dataset.pack]=!S.pack[b.dataset.pack];save();renderPause();return}
+  if(b.dataset.set){const D=S.done[cur.key]=S.done[cur.key]||{},i=+b.dataset.i,c=D[b.dataset.set]||0;D[b.dataset.set]=i<c?i:i+1;save();const y=ov.scrollTop;drawOv();ov.scrollTop=y;return}
+  if(b.hasAttribute('data-reset')){delete S.done[cur.key];save();drawOv();return}
+  if(b.hasAttribute('data-close')){closeOv();return}
+  if(b.dataset.t!==undefined){const t=+b.dataset.t;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}if(!t){stopT();return}tEnd=Date.now()+t*1000;clearInterval(tInt);tc.classList.add('run');tick();tInt=setInterval(tick,250);return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeOv()});
+}
+</script>
+</body>
+</html>
