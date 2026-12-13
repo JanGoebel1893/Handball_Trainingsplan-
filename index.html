@@ -162,6 +162,7 @@ loc:{t:'Locker',d:'45 min',ex:[['Spinning locker',1,'30 min'],['Mobility',1,'15 
 mob:{t:'Mobility',d:'15 min',ex:[['Mobility',1,'15 min','Hüfte, Adduktoren, Brustwirbelsäule']]},
 i6:{t:'Intervalle (Laufband/Rad)',d:'15 min',ex:[['30 s schnell / 90 s locker',6,'30 s']]},
 iL:{t:'Laufband-Intervalle',d:'20 min',ex:[['30 s zügig bei 6–8 % Steigung / 90 s gehen',8,'30 s']]},
+i8:{t:'Spinning-Intervalle',d:'20 min',ex:[['30 s schnell / 90 s locker',8,'30 s']]},
 i10:{t:'Spinning-Intervalle',d:'25 min',ex:[['30 s schnell / 90 s locker',10,'30 s']]},
 hB:{t:'Beine Hotel-Gym',d:'Pause 90 s',ex:[['Hocksprünge',4,'5','maximal hoch'],['Skater Jumps',3,'5 / Seite','Landung 2 s halten'],['Goblet Squat',4,'8','schwerste Kurzhantel, 3 s runter'],['Bulgarian Split Squat',3,'8 / Seite','Fuß auf einer Bank'],['Rumänisches Kreuzheben KH',3,'10'],['Copenhagen Plank',3,'20 s / Seite','an einer Bank'],['Beinbeuger / Beinstrecker',2,'12','falls vorhanden']]},
 fS:{t:'Schulterplan Familie',d:'Band + KB',ex:[['Liegestütz',3,'8–15','zu leicht: Füße auf Stuhl/Sofa'],['Einarmiges KB-Rudern',3,'10 / Seite','Hand auf einem Stuhl'],['Face Pulls am Band',3,'15','Band an Tür oder Geländer, Gesichtshöhe'],['Band-Latzug',3,'12','Band oben an der Tür, kniend'],['Band-Flys (Butterfly)',3,'12','Band hinter dem Rücken befestigt'],['KB-Schulterdrücken einarmig',3,'10 / Seite'],['Seitheben mit Band',3,'15','Band unter dem Fuß'],['KB-Curls + Trizeps am Band',3,'12','Supersatz']]},
@@ -179,6 +180,9 @@ sun:{Mo:{t:'Schulter A + Rumpf',m:['reg','wS','sA','rA'],n:'Regeneration 15 min,
 };
 const FREE={t:'Frei',k:'rest',m:[]};
 const P={
+'2026-12-14':{p:'Zuhause',t:'Regeneration + Technik',m:['reg','tA'],n:'Erster Pausentag. Technik ruhig und in Zeitlupe, die Beine sind vom Spiel noch müde.'},
+'2026-12-15':{p:'Zuhause',t:'Schulter B + Rumpf B',m:['wS','sB','rB']},
+'2026-12-16':{p:'Zuhause',t:'Intervalle + Rumpf A',m:['i8','rA']},
 '2026-12-17':{p:'Zuhause',t:'Locker + Technik',m:['loc','tA']},
 '2026-12-18':{p:'Zuhause',t:'Beine: Kraft & Explosivität',m:['wB','bS','bK','rA']},
 '2026-12-19':{p:'Anreise Köln',...FREE},
@@ -198,7 +202,7 @@ const P={
 '2027-01-02':{p:'Zuhause',t:'Beine – Schwerpunkt Sprünge',m:['wB','bS','bK:2'],n:'Kraftübungen nur je 2 Sätze.'},
 '2027-01-03':{p:'Zuhause',t:'Technik + Schulter A leicht',m:['tB','wS','sA'],n:'Leichtes Gewicht. Danach geht es wieder ins Training.'}
 };
-const COL={wS:'cs',sA:'cs',sB:'cs',fS:'cs',wB:'cb',bS:'cb',bK:'cb',hB:'cb',fB:'cb',rA:'cr',rB:'cr',fR:'cr',sp:'cq',fK:'cq',rk:'cq',akt:'cq',reg:'cz',loc:'cz',mob:'cz',i6:'ci',iL:'ci',i10:'ci',tA:'ct',tB:'ct'};
+const COL={wS:'cs',sA:'cs',sB:'cs',fS:'cs',wB:'cb',bS:'cb',bK:'cb',hB:'cb',fB:'cb',rA:'cr',rB:'cr',fR:'cr',sp:'cq',fK:'cq',rk:'cq',akt:'cq',reg:'cz',loc:'cz',mob:'cz',i6:'ci',iL:'ci',i8:'ci',i10:'ci',tA:'ct',tB:'ct'};
 const col=id=>`var(--${COL[id]||'cz'})`;
 const sCol=s=>s.m.some(x=>/^t[AB]/.test(x))?'var(--ct)':s.k==='game'?'var(--cg)':s.k==='hb'?'var(--ch)':s.k==='rest'?'var(--cz)':col(((s.m.find(x=>!/^w/.test(x))||s.m[0]||'')).split(':')[0]);
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'],WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -249,8 +253,8 @@ function renderPause(){
     return `<button class="row ${s.k||''} ${k===TK?'today':''}" style="--c:${sCol(s)}" data-open="${k}"><span class="d">${WD[d.getDay()]}<small>${d.getDate()}.${d.getMonth()+1}.</small></span><span><b>${s.t}</b><span class="s">${s.p}</span></span><span class="k">${s.m.length?'›':''}</span></button>`}).join('');
   document.getElementById('v-pause').innerHTML=`
   <h2 class="sec" style="margin-top:14px">Weihnachtspause</h2>
-  <p class="note">Köln 19.–22.12. mit Hotel-Gym, Familie 22.–29.12. mit Ab Roller, Kettlebell und Laufband. Die letzten 2 Tage vor dem ersten Handballtraining keine schwere Beineinheit.</p>
-  <div class="card" style="margin-top:14px;border-left:5px solid var(--ct)"><h3>Neu: Absitzen & Sternsprung</h3><div class="muted" style="font-size:15px">Bis 23.12. Technik Grundlagen, ab 27.12. Tempo & Reaktion mit Signal-Trainer. Dazu täglich 5 min Spagat-Dehnung. Nur auf Matte oder Teppich, mit Knieschonern und aufgewärmt.</div></div>
+  <p class="note">Pause ab 14.12. Köln 19.–22.12. mit Hotel-Gym, Familie 22.–29.12. mit Ab Roller, Kettlebell und Laufband. Die letzten 2 Tage vor dem ersten Handballtraining keine schwere Beineinheit.</p>
+  <div class="card" style="margin-top:14px;border-left:5px solid var(--ct)"><h3>Neu: Absitzen & Sternsprung</h3><div class="muted" style="font-size:15px">14.–23.12. Technik Grundlagen, ab 27.12. Tempo & Reaktion mit Signal-Trainer. Dazu täglich 5 min Spagat-Dehnung. Nur auf Matte oder Teppich, mit Knieschonern und aufgewärmt.</div></div>
   <div class="card" style="margin:14px 0"><h3>In den Koffer</h3>${PACK.map((p,i)=>`<button class="check ${S.pack[i]?'done':''}" data-pack="${i}"><span class="box"></span>${p}</button>`).join('')}</div>
   <div class="list">${rows}</div>`;
 }
