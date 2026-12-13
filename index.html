@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Torhüterin Trainingsplan</title>
-<meta name="claude:search" content="Mobile Trainings-App für eine Handball-Torhüterin mit Wochenplänen für Samstags- und Sonntagsspiele, Schulterplänen, Beinkraft, Rumpf und Schnelligkeit. Man sieht die Einheit des Tages, hakt Sätze ab und nutzt einen Pausentimer. Dazu ein Tagesplan für die Weihnachtspause und Ideen für Pausen im Hallentraining. Schlichte Optik in Weiß mit dezenten Farben je Trainingsart.">
+<meta name="claude:search" content="Mobile Trainings-App für eine Handball-Torhüterin mit Wochenplänen für Samstags- und Sonntagsspiele, Schulterplänen, Beinkraft, Rumpf und Schnelligkeit. Man sieht die Einheit des Tages, hakt Sätze ab und nutzt einen Pausentimer. Dazu ein Tagesplan für die Weihnachtspause mit Techniktraining für Absitzen und Sternsprung samt Signal-Trainer sowie Ideen für Pausen im Hallentraining. Schlichte Optik in Weiß mit dezenten Farben je Trainingsart.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -21,7 +21,7 @@
    PICTURE: die Einheit des Tages groß, mit abhakbaren Satz-Punkten
    COLOUR and TYPE: Weiß und Grau, dezente Farbe je Trainingsart, Blau für Aktionen; Barlow
    LAYOUT: App-Shell, eine Spalte, Tab-Leiste unten, Vollbild-Ansicht fürs Training */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#111215);--panel:light-dark(#fff,#1b1d22);--line:light-dark(#e4e2dc,#2c2f36);--ink:light-dark(#15171c,#f1f1ee);--mute:light-dark(#62656d,#a2a5ad);--red:light-dark(#2f6fdb,#4f8cf0);--redsoft:light-dark(#f1f1ef,#24262b);--cs:light-dark(#2f6fdb,#6ea2ff);--cb:light-dark(#d4691a,#f3a25c);--cr:light-dark(#7b4fd6,#ad8bf5);--cq:light-dark(#0f8f87,#4fd1c5);--cg:light-dark(#d33b3b,#ff7676);--ch:light-dark(#a87c00,#f0c443);--cz:light-dark(#858991,#8f939b);--ci:light-dark(#c2417a,#f07bb0);--ok:light-dark(#1f7a4d,#4fd08f)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#111215);--panel:light-dark(#fff,#1b1d22);--line:light-dark(#e4e2dc,#2c2f36);--ink:light-dark(#15171c,#f1f1ee);--mute:light-dark(#62656d,#a2a5ad);--red:light-dark(#2f6fdb,#4f8cf0);--redsoft:light-dark(#f1f1ef,#24262b);--cs:light-dark(#2f6fdb,#6ea2ff);--cb:light-dark(#d4691a,#f3a25c);--cr:light-dark(#7b4fd6,#ad8bf5);--cq:light-dark(#0f8f87,#4fd1c5);--cg:light-dark(#d33b3b,#ff7676);--ch:light-dark(#a87c00,#f0c443);--cz:light-dark(#858991,#8f939b);--ci:light-dark(#c2417a,#f07bb0);--ct:light-dark(#a21caf,#e879f9);--ok:light-dark(#1f7a4d,#4fd08f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -133,6 +133,10 @@ nav button.on{color:var(--red)}
 .tclock.run{color:var(--red)}
 .tb{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600}
 .tb.stop{flex:none;width:48px}
+.sig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px;text-align:center}
+.sigd{font-size:clamp(40px,14vw,64px);font-weight:600;line-height:1.1;min-height:1.2em;color:var(--mute)}
+.sigd.hot{color:var(--c)}
+.sig .btn{margin-top:8px}
 </style>
 <section id="ov" aria-modal="true" role="dialog"></section>
 <div class="timer"><div class="in">
@@ -164,7 +168,9 @@ fS:{t:'Schulterplan Familie',d:'Band + KB',ex:[['Liegestütz',3,'8–15','zu lei
 fB:{t:'Beine Familie',d:'Pause 90 s',ex:[['Hocksprünge',4,'5','maximal hoch'],['Skater Jumps',3,'5 / Seite'],['KB Goblet Squat',4,'10','3 s runter, 1 s Pause unten'],['Bulgarian Split Squat mit KB',3,'10 / Seite','Fuß auf Stuhl oder Sofa'],['Einbeiniges Kreuzheben KB',3,'8 / Seite'],['Kettlebell Swings',4,'15'],['Copenhagen Plank am Sofa',3,'20 s / Seite'],['Einbeiniges Wadenheben',3,'15 / Seite','Treppenstufe']]},
 fR:{t:'Rumpf Familie',d:'3 Runden',ex:[['Ab Roller',3,'8–10'],['KB Suitcase Carry',3,'20 m / Seite'],['Seitstütz mit Hüftheben',3,'10 / Seite'],['Dead Bug',3,'10 / Seite'],['Pallof Press mit Band',3,'10 / Seite']]},
 fK:{t:'Fußarbeit kurz',d:'10 min',ex:[['Seilspringen',4,'20 s'],['Miniband-Seitschritte',3,'6 m / Richtung']]},
-rk:{t:'Reaktion',d:'5 min',ex:[['Tennisball an die Wand, andere Hand fängt',3,'20 s'],['Reaktionsstarts',6,'1×']]}
+rk:{t:'Reaktion',d:'5 min',ex:[['Tennisball an die Wand, andere Hand fängt',3,'20 s'],['Reaktionsstarts',6,'1×']]},
+tA:{t:'Technik Grundlagen',d:'ca. 20 min',ex:[['Spagat-Mobilisation: tiefe seitliche Ausfallschritte, Froschdehnung, Seitspagat aktiv halten',2,'30 s je','nur bis zum angenehmen Ziehen · Matte oder Teppich, Knieschoner'],['Absitzen in Zeitlupe',3,'5 / Seite','Hüfte runter, ein Bein seitlich in den (Halb-)Spagat, anderes Knie zum Boden, Oberkörper aufrecht, Arme seitlich hoch'],['Aus dem Absitzen schnell aufstehen',3,'4 / Seite','ohne Hände, direkt in die Grundstellung'],['Hampelmann explosiv',3,'10','Arme und Beine maximal weit'],['Sternsprung ohne Ball',4,'3','explosiv hoch, Arme und Beine zum X öffnen, weich in der Grundstellung landen']]},
+tB:{t:'Technik Tempo & Reaktion',d:'ca. 20 min',sig:1,ex:[['Kurze Spagat-Mobilisation',1,'30 s je'],['Absitzen auf Signal links/rechts',4,'4','Signal-Trainer oben nutzen oder Zuruf'],['Kombi: Absitzen → aufstehen → Sternsprung',3,'3','ohne Pause dazwischen'],['Tennisball flach gegen die Wand, Rückprall mit Absitzen blocken',3,'6','Hände und Bein zum Ball'],['Sternsprung auf Signal',4,'3','sofort springen, Landung 2 s halten'],['Seitspagat aktiv halten',2,'30 s']]}
 };
 const HB={t:'Handballtraining',k:'hb',m:['wS'],n:'Vorher 5 min Schulter-Aufwärmen mit Band. Ideen für Pausen im Tab „Halle“.'};
 const W={
@@ -173,28 +179,28 @@ sun:{Mo:{t:'Schulter A + Rumpf',m:['reg','wS','sA','rA'],n:'Regeneration 15 min,
 };
 const FREE={t:'Frei',k:'rest',m:[]};
 const P={
-'2026-12-17':{p:'Zuhause',t:'Locker',m:['loc']},
+'2026-12-17':{p:'Zuhause',t:'Locker + Technik',m:['loc','tA']},
 '2026-12-18':{p:'Zuhause',t:'Beine: Kraft & Explosivität',m:['wB','bS','bK','rA']},
 '2026-12-19':{p:'Anreise Köln',...FREE},
-'2026-12-20':{p:'Hotel-Gym',t:'Schulter A (Gym) + Rumpf B',m:['wS','sA','rB'],n:'Gym-Variante: Latzug, Butterfly und Face Pulls an Maschine/Kabelzug. Unterarmstütz ohne Bosu.'},
+'2026-12-20':{p:'Hotel-Gym',t:'Schulter A (Gym) + Technik',m:['wS','sA','tA'],n:'Gym-Variante: Latzug, Butterfly und Face Pulls an Maschine/Kabelzug. Technik auf einer Matte.'},
 '2026-12-21':{p:'Hotel-Gym',t:'Beine + Intervalle',m:['hB','i6']},
 '2026-12-22':{p:'Hotel / Reise',t:'Schulter B kurz (optional)',m:['wS','sB:2'],n:'Nur wenn es zeitlich passt. Sonst morgen die Familien-Version nachholen.'},
-'2026-12-23':{p:'Familie',t:'Laufband-Intervalle + Rumpf',m:['iL','fR']},
+'2026-12-23':{p:'Familie',t:'Intervalle + Technik + Rumpf',m:['iL','tA','fR']},
 '2026-12-24':{p:'Familie',...FREE,n:'Feiertage frei, ohne schlechtes Gewissen.'},
 '2026-12-25':{p:'Familie',...FREE,n:'Feiertage frei, ohne schlechtes Gewissen.'},
 '2026-12-26':{p:'Familie',...FREE,n:'Feiertage frei, ohne schlechtes Gewissen.'},
-'2026-12-27':{p:'Familie',t:'Schulter + Fußarbeit',m:['wS','fS','fK']},
+'2026-12-27':{p:'Familie',t:'Technik + Schulter',m:['tB','wS','fS']},
 '2026-12-28':{p:'Familie',t:'Beine + Rumpf',m:['fB','fR']},
 '2026-12-29':{p:'Rückreise',...FREE},
-'2026-12-30':{p:'Zuhause',t:'Schulter B + Schnelligkeit',m:['sp','wS','sB']},
+'2026-12-30':{p:'Zuhause',t:'Technik + Schulter B',m:['tB','wS','sB']},
 '2026-12-31':{p:'Zuhause',t:'Intervalle + Rumpf A',m:['i10','rA']},
 '2027-01-01':{p:'Zuhause',...FREE},
 '2027-01-02':{p:'Zuhause',t:'Beine – Schwerpunkt Sprünge',m:['wB','bS','bK:2'],n:'Kraftübungen nur je 2 Sätze.'},
-'2027-01-03':{p:'Zuhause',t:'Schulter A leicht + Reaktion',m:['wS','sA','rk'],n:'Leichtes Gewicht. Danach geht es wieder ins Training.'}
+'2027-01-03':{p:'Zuhause',t:'Technik + Schulter A leicht',m:['tB','wS','sA'],n:'Leichtes Gewicht. Danach geht es wieder ins Training.'}
 };
-const COL={wS:'cs',sA:'cs',sB:'cs',fS:'cs',wB:'cb',bS:'cb',bK:'cb',hB:'cb',fB:'cb',rA:'cr',rB:'cr',fR:'cr',sp:'cq',fK:'cq',rk:'cq',akt:'cq',reg:'cz',loc:'cz',mob:'cz',i6:'ci',iL:'ci',i10:'ci'};
+const COL={wS:'cs',sA:'cs',sB:'cs',fS:'cs',wB:'cb',bS:'cb',bK:'cb',hB:'cb',fB:'cb',rA:'cr',rB:'cr',fR:'cr',sp:'cq',fK:'cq',rk:'cq',akt:'cq',reg:'cz',loc:'cz',mob:'cz',i6:'ci',iL:'ci',i10:'ci',tA:'ct',tB:'ct'};
 const col=id=>`var(--${COL[id]||'cz'})`;
-const sCol=s=>s.k==='game'?'var(--cg)':s.k==='hb'?'var(--ch)':s.k==='rest'?'var(--cz)':col(((s.m.find(x=>!/^w/.test(x))||s.m[0]||'')).split(':')[0]);
+const sCol=s=>s.m.some(x=>/^t[AB]/.test(x))?'var(--ct)':s.k==='game'?'var(--cg)':s.k==='hb'?'var(--ch)':s.k==='rest'?'var(--cz)':col(((s.m.find(x=>!/^w/.test(x))||s.m[0]||'')).split(':')[0]);
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'],WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const MON=['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'];
 let S={plan:'sat',done:{},pack:{}};
@@ -232,18 +238,19 @@ function renderWoche(){
   document.getElementById('v-woche').innerHTML=`
   <div class="seg" role="group" aria-label="Spieltag"><button data-plan="sat" class="${S.plan==='sat'?'on':''}">Spiel am Samstag</button><button data-plan="sun" class="${S.plan==='sun'?'on':''}">Spiel am Sonntag</button></div>
   <p class="note">Schulterplan zweimal pro Woche, eine schwere Beineinheit, Ruhetag vor dem Spiel.</p>
-  <div class="chips">${[['cs','Schulter'],['cb','Beine'],['cr','Rumpf'],['cq','Schnelligkeit'],['ch','Halle'],['cg','Spiel'],['cz','Ruhe']].map(x=>`<span class="chip" style="--c:var(--${x[0]})">${x[1]}</span>`).join('')}</div>
+  <div class="chips">${[['cs','Schulter'],['cb','Beine'],['cr','Rumpf'],['cq','Schnelligkeit'],['ct','Technik'],['ch','Halle'],['cg','Spiel'],['cz','Ruhe']].map(x=>`<span class="chip" style="--c:var(--${x[0]})">${x[1]}</span>`).join('')}</div>
   <div class="list" style="margin-top:12px">${rows}</div>
   <h3 class="sec">Alle Einheiten</h3>
   <div class="list">${['sA','sB','wB:bS:bK','sp','rA','rB','akt','reg'].map(k=>{const ids=k.split(':');return `<button class="row" style="--c:${col(ids[ids.length-1])}" data-mods="${k}"><span class="d" style="font-size:18px">${ids.length>1?'B':k==='sA'?'A':k==='sB'?'B':'·'}</span><span><b>${ids.length>1?'Beine komplett':M[ids[0]].t}</b><span class="s">${ids.length>1?'Aufwärmen · Sprünge · Kraft':M[ids[0]].ex.length+' Übungen · '+M[ids[0]].d}</span></span><span class="k">›</span></button>`}).join('')}</div>`;
 }
-const PACK=['Terrabänder','Miniband','Sprungseil','Tennisball'];
+const PACK=['Terrabänder','Miniband','Sprungseil','Tennisball','Knieschoner'];
 function renderPause(){
   const rows=Object.keys(P).map(k=>{const s=P[k],d=parse(k);
     return `<button class="row ${s.k||''} ${k===TK?'today':''}" style="--c:${sCol(s)}" data-open="${k}"><span class="d">${WD[d.getDay()]}<small>${d.getDate()}.${d.getMonth()+1}.</small></span><span><b>${s.t}</b><span class="s">${s.p}</span></span><span class="k">${s.m.length?'›':''}</span></button>`}).join('');
   document.getElementById('v-pause').innerHTML=`
   <h2 class="sec" style="margin-top:14px">Weihnachtspause</h2>
   <p class="note">Köln 19.–22.12. mit Hotel-Gym, Familie 22.–29.12. mit Ab Roller, Kettlebell und Laufband. Die letzten 2 Tage vor dem ersten Handballtraining keine schwere Beineinheit.</p>
+  <div class="card" style="margin-top:14px;border-left:5px solid var(--ct)"><h3>Neu: Absitzen & Sternsprung</h3><div class="muted" style="font-size:15px">Bis 23.12. Technik Grundlagen, ab 27.12. Tempo & Reaktion mit Signal-Trainer. Dazu täglich 5 min Spagat-Dehnung. Nur auf Matte oder Teppich, mit Knieschonern und aufgewärmt.</div></div>
   <div class="card" style="margin:14px 0"><h3>In den Koffer</h3>${PACK.map((p,i)=>`<button class="check ${S.pack[i]?'done':''}" data-pack="${i}"><span class="box"></span>${p}</button>`).join('')}</div>
   <div class="list">${rows}</div>`;
 }
@@ -290,7 +297,7 @@ function openSession(s,key){
 }
 function drawOv(){
   const{s,key}=cur;const D=S.done[key]||{};let tot=0,dn=0;
-  const html=mods(s).map((m,mi)=>`<div class="mod" style="--c:${col(m.id)}"><h3>${m.t}<small>${m.d}</small></h3>${m.ex.map((e,ei)=>{const n=m.o||e[1],c=Math.min(D[mi+'.'+ei]||0,n);tot+=n;dn+=c;
+  const html=mods(s).map((m,mi)=>`<div class="mod" style="--c:${col(m.id)}"><h3>${m.t}<small>${m.d}</small></h3>${m.sig?`<div class="sig"><div class="sigd" id="sigd">${sigOn?'…':'Bereit'}</div><button class="btn" data-sig>${sigOn?'Signal-Trainer stoppen':'Signal-Trainer starten'}</button><p class="note">Zeigt nach 1,5–3,5 s zufällig LINKS, RECHTS oder STERN, mit Ton.</p></div>`:''}${m.ex.map((e,ei)=>{const n=m.o||e[1],c=Math.min(D[mi+'.'+ei]||0,n);tot+=n;dn+=c;
     return `<div class="ex ${c>=n?'fin':''}"><div class="exh"><b>${e[0]}</b><span>${n>1?n+' × ':''}${e[2]}</span></div>${e[3]?`<p>${e[3]}</p>`:''}<div class="dots">${Array.from({length:n},(_,i)=>`<button class="dot ${i<c?'on':''}" data-set="${mi}.${ei}" data-i="${i}" aria-label="Satz ${i+1}">${i+1}</button>`).join('')}</div></div>`}).join('')}</div>`).join('');
   const pct=tot?Math.round(dn/tot*100):0;
   ov.innerHTML=`<div class="ovtop"><div class="wrap ovbar"><button class="back" data-close aria-label="Zurück">‹</button><div class="prog"><i style="width:${pct}%"></i></div><span class="pct">${pct} %</span></div></div>
@@ -298,7 +305,11 @@ function drawOv(){
   ${pct===100?'<p class="note" style="color:var(--ok);font-weight:600;margin-top:18px">Einheit geschafft. Stark!</p>':''}
   <button class="btn ghost" data-reset style="margin-top:20px">Häkchen zurücksetzen</button></div>`;
 }
-function closeOv(){ov.classList.remove('on');document.body.style.overflow='';cur=null;stopT()}
+function closeOv(){ov.classList.remove('on');document.body.style.overflow='';cur=null;stopT();sigStop()}
+let sigOn=false,sigT=null;
+function sigShow(t,hot){const e=document.getElementById('sigd');if(e){e.textContent=t;e.classList.toggle('hot',!!hot)}}
+function sigNext(){sigT=setTimeout(()=>{if(!sigOn)return;const c=['LINKS','RECHTS','STERN'][Math.floor(Math.random()*3)];sigShow(c,1);beep();sigT=setTimeout(()=>{sigShow('…');sigNext()},1300)},1500+Math.random()*2000)}
+function sigStop(){sigOn=false;clearTimeout(sigT)}
 let tEnd=0,tInt=null,actx=null;const tc=document.getElementById('tclock');
 function beep(){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.6);o.start();o.stop(actx.currentTime+.6)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
 function tick(){const r=Math.max(0,Math.ceil((tEnd-Date.now())/1000));tc.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`;if(r===0){stopT();beep()}}
@@ -317,6 +328,7 @@ document.addEventListener('click',ev=>{
   if(b.dataset.set){const D=S.done[cur.key]=S.done[cur.key]||{},i=+b.dataset.i,c=D[b.dataset.set]||0;D[b.dataset.set]=i<c?i:i+1;save();const y=ov.scrollTop;drawOv();ov.scrollTop=y;return}
   if(b.hasAttribute('data-reset')){delete S.done[cur.key];save();drawOv();return}
   if(b.hasAttribute('data-close')){closeOv();return}
+  if(b.hasAttribute('data-sig')){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}if(sigOn){sigStop()}else{sigOn=true;sigNext()}const y=ov.scrollTop;drawOv();ov.scrollTop=y;return}
   if(b.dataset.t!==undefined){const t=+b.dataset.t;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}if(!t){stopT();return}tEnd=Date.now()+t*1000;clearInterval(tInt);tc.classList.add('run');tick();tInt=setInterval(tick,250);return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeOv()});
