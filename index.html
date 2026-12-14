@@ -162,6 +162,10 @@ loc:{t:'Locker',d:'45 min',ex:[['Spinning locker',1,'30 min'],['Mobility',1,'15 
 mob:{t:'Mobility',d:'15 min',ex:[['Mobility',1,'15 min','Hüfte, Adduktoren, Brustwirbelsäule']]},
 i6:{t:'Intervalle (Laufband/Rad)',d:'15 min',ex:[['30 s schnell / 90 s locker',6,'30 s']]},
 iL:{t:'Laufband-Intervalle',d:'20 min',ex:[['30 s zügig bei 6–8 % Steigung / 90 s gehen',8,'30 s']]},
+mobS:{t:'Spagat & Beweglichkeit',d:'10–15 min',ex:[['Froschdehnung',2,'30 s'],['Seitspagat aktiv halten',2,'30 s'],['Hüftbeuger-Dehnung im Ausfallschritt',2,'30 s / Seite'],['Adduktoren dynamisch: seitliche Ausfallschritte langsam',2,'8 / Seite']]},
+sL:{t:'Schulter leicht (Band)',d:'Pause 45 s',ex:[['Liegestütz erhöht (Hände auf der Box)',2,'10','locker, nicht bis zur Erschöpfung'],['Band-Rudern',3,'15'],['Face Pulls am Band',3,'15'],['Band-Latzug kniend',3,'12'],['Seitheben mit Band',3,'15'],['Außenrotation mit Band',3,'12 / Seite'],['Bizeps-Curls + Trizeps am Band',2,'15','Supersatz, leicht']]},
+rS:{t:'Rumpf ruhig',d:'2–3 Runden',ex:[['Seitstütz',3,'30 s / Seite'],['Dead Bug',3,'10 / Seite','langsam'],['Pallof Press mit Band',3,'10 / Seite'],['Bird Dog',3,'10 / Seite']]},
+tZ:{t:'Technik in Zeitlupe',d:'10 min',ex:[['Absitzen in Zeitlupe',3,'5 / Seite','Knie in Fußrichtung, Oberkörper aufrecht, Arme seitlich hoch'],['Kontrolliert aufstehen in die Grundstellung',3,'4 / Seite','langsam, ohne Hände'],['Seitschritte in Torwartstellung, langsam',3,'6 m / Richtung']]},
 g2:{t:'Leichte Ausdauer',d:'10–15 min',ex:[['Spinning sehr locker',1,'10–15 min','du kannst dich dabei problemlos unterhalten'],['Spaziergang',1,'nach Lust']]},
 g3:{t:'Moderate Ausdauer',d:'30 min',ex:[['Spinning moderat',1,'20–30 min','etwas schneller atmen, aber nicht außer Puste'],['Spagat-Dehnung',2,'30 s je']]},
 i8:{t:'Spinning-Intervalle',d:'20 min',ex:[['30 s schnell / 90 s locker',8,'30 s']]},
@@ -182,11 +186,11 @@ sun:{Mo:{t:'Schulter A + Rumpf',m:['reg','wS','sA','rA'],n:'Regeneration 15 min,
 };
 const FREE={t:'Frei',k:'rest',m:[]};
 const P={
-'2026-12-14':{p:'Zuhause',t:'Ruhe',k:'rest',m:[],n:'Gehirnerschütterung: normaler Alltag, Spaziergänge, kein Training.'},
-'2026-12-15':{p:'Zuhause',t:'Ruhe',k:'rest',m:[],n:'Normaler Alltag, Spaziergänge. Training startet morgen nur, wenn du beschwerdefrei bist.'},
-'2026-12-16':{p:'Zuhause',t:'Stufe 2: leicht',m:['g2'],n:'Nur wenn beschwerdefrei. Kein Krafttraining. Bei Kopfschmerzen, Schwindel oder Übelkeit sofort aufhören.'},
-'2026-12-17':{p:'Zuhause',t:'Stufe 3: moderat',m:['g3','wS','sB:2'],n:'Schulterplan B mit je 2 Sätzen und weniger Gewicht als sonst. Nur weiter, wenn gestern alles beschwerdefrei war.'},
-'2026-12-18':{p:'Zuhause',t:'Stufe 4: Technik + Beine',m:['wB','tA','bS','bK','rA'],n:'Erste volle Einheit. Nur wenn die letzten beiden Tage beschwerdefrei waren, sonst Stufe 3 wiederholen.'},
+'2026-12-14':{p:'Zuhause',t:'Leicht: Rad + Beweglichkeit',m:['g2','mobS'],n:'Optional. Bei Kopfschmerzen, Schwindel oder Übelkeit sofort aufhören.'},
+'2026-12-15':{p:'Zuhause',t:'Schulter leicht + Rumpf + Technik langsam',m:['wS','sL','rS','tZ'],n:'Kein schweres Gewicht, kein Pressatmen. Bei Beschwerden sofort aufhören.'},
+'2026-12-16':{p:'Zuhause',t:'Rad moderat + Technik langsam',m:['g3','tZ','mobS'],n:'Bei Beschwerden sofort aufhören.'},
+'2026-12-17':{p:'Zuhause',t:'Schulter B leicht + Rumpf A',m:['wS','sB:2','rA'],n:'Je 2 Sätze und weniger Gewicht als sonst. Bei Beschwerden sofort aufhören.'},
+'2026-12-18':{p:'Zuhause',t:'Technik + Beine moderat',m:['wB','tA','bS:2','bK:3','rB'],n:'Erste Sprünge. Kraft mit mittlerem Gewicht, nichts bis an die Grenze. Ab 20.12. normal, wenn alles beschwerdefrei bleibt.'},
 '2026-12-19':{p:'Anreise Köln',...FREE},
 '2026-12-20':{p:'Hotel-Gym',t:'Schulter A (Gym) + Technik',m:['wS','sA','tA'],n:'Gym-Variante: Latzug, Butterfly und Face Pulls an Maschine/Kabelzug. Technik auf einer Matte.'},
 '2026-12-21':{p:'Hotel-Gym',t:'Beine + Intervalle',m:['hB','i6']},
@@ -204,9 +208,9 @@ const P={
 '2027-01-02':{p:'Zuhause',t:'Beine – Schwerpunkt Sprünge',m:['wB','bS','bK:2'],n:'Kraftübungen nur je 2 Sätze.'},
 '2027-01-03':{p:'Zuhause',t:'Technik + Schulter A leicht',m:['tB','wS','sA'],n:'Leichtes Gewicht. Danach geht es wieder ins Training.'}
 };
-const COL={wS:'cs',sA:'cs',sB:'cs',fS:'cs',wB:'cb',bS:'cb',bK:'cb',hB:'cb',fB:'cb',rA:'cr',rB:'cr',fR:'cr',sp:'cq',fK:'cq',rk:'cq',akt:'cq',reg:'cz',loc:'cz',g2:'cz',g3:'ci',mob:'cz',i6:'ci',iL:'ci',i8:'ci',i10:'ci',tA:'ct',tB:'ct'};
+const COL={wS:'cs',sA:'cs',sB:'cs',fS:'cs',wB:'cb',bS:'cb',bK:'cb',hB:'cb',fB:'cb',rA:'cr',rB:'cr',fR:'cr',sp:'cq',fK:'cq',rk:'cq',akt:'cq',reg:'cz',loc:'cz',g2:'cz',g3:'ci',mobS:'cz',sL:'cs',rS:'cr',tZ:'ct',mob:'cz',i6:'ci',iL:'ci',i8:'ci',i10:'ci',tA:'ct',tB:'ct'};
 const col=id=>`var(--${COL[id]||'cz'})`;
-const sCol=s=>s.m.some(x=>/^t[AB]/.test(x))?'var(--ct)':s.k==='game'?'var(--cg)':s.k==='hb'?'var(--ch)':s.k==='rest'?'var(--cz)':col(((s.m.find(x=>!/^w/.test(x))||s.m[0]||'')).split(':')[0]);
+const sCol=s=>s.m.some(x=>/^t[ABZ]/.test(x))?'var(--ct)':s.k==='game'?'var(--cg)':s.k==='hb'?'var(--ch)':s.k==='rest'?'var(--cz)':col(((s.m.find(x=>!/^w/.test(x))||s.m[0]||'')).split(':')[0]);
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'],WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
 const MON=['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'];
 let S={plan:'sat',done:{},pack:{}};
@@ -255,7 +259,7 @@ function renderPause(){
     return `<button class="row ${s.k||''} ${k===TK?'today':''}" style="--c:${sCol(s)}" data-open="${k}"><span class="d">${WD[d.getDay()]}<small>${d.getDate()}.${d.getMonth()+1}.</small></span><span><b>${s.t}</b><span class="s">${s.p}</span></span><span class="k">${s.m.length?'›':''}</span></button>`}).join('');
   document.getElementById('v-pause').innerHTML=`
   <h2 class="sec" style="margin-top:14px">Weihnachtspause</h2>
-  <div class="card" style="margin:14px 0;border-left:5px solid var(--cg)"><h3>Wiedereinstieg nach Gehirnerschütterung</h3><div class="muted" style="font-size:15px">Stufenweise: leicht, moderat, dann voll ohne Kontakt, jede Stufe mindestens 24 h. Nur beschwerdefrei weitermachen. Kommen Kopfschmerzen, Schwindel, Übelkeit oder Lichtempfindlichkeit zurück: abbrechen, ruhen, vorige Stufe wiederholen. Vor dem ersten Handballtraining mit Würfen aufs Tor Freigabe vom Arzt holen.</div></div>
+  <div class="card" style="margin:14px 0;border-left:5px solid var(--cg)"><h3>Nach der Gehirnerschütterung</h3><div class="muted" style="font-size:15px">Training ist vom Physio freigegeben. Bei Kopfschmerzen, Schwindel, Übelkeit oder Lichtempfindlichkeit sofort aufhören. Bis 18.12. kein schweres Krafttraining und kein Pressatmen, Sprünge erst ab 18.12. Vor dem ersten Torwarttraining mit Würfen kurz mit Arzt oder Physio abklären.</div></div>
   <p class="note">Pause ab 14.12. Köln 19.–22.12. mit Hotel-Gym, Familie 22.–29.12. mit Ab Roller, Kettlebell und Laufband. Die letzten 2 Tage vor dem ersten Handballtraining keine schwere Beineinheit.</p>
   <div class="card" style="margin-top:14px;border-left:5px solid var(--ct)"><h3>Neu: Absitzen & Sternsprung</h3><div class="muted" style="font-size:15px">18.–23.12. Technik Grundlagen, ab 27.12. Tempo & Reaktion mit Signal-Trainer. Dazu täglich 5 min Spagat-Dehnung. Nur auf Matte oder Teppich, mit Knieschonern und aufgewärmt.</div></div>
   <div class="card" style="margin:14px 0"><h3>In den Koffer</h3>${PACK.map((p,i)=>`<button class="check ${S.pack[i]?'done':''}" data-pack="${i}"><span class="box"></span>${p}</button>`).join('')}</div>
