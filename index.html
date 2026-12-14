@@ -166,6 +166,7 @@ mobS:{t:'Spagat & Beweglichkeit',d:'10–15 min',ex:[['Froschdehnung',2,'30 s'],
 sL:{t:'Schulter leicht (Band)',d:'Pause 45 s',ex:[['Liegestütz erhöht (Hände auf der Box)',2,'10','locker, nicht bis zur Erschöpfung'],['Band-Rudern',3,'15'],['Face Pulls am Band',3,'15'],['Band-Latzug kniend',3,'12'],['Seitheben mit Band',3,'15'],['Außenrotation mit Band',3,'12 / Seite'],['Bizeps-Curls + Trizeps am Band',2,'15','Supersatz, leicht']]},
 rS:{t:'Rumpf ruhig',d:'2–3 Runden',ex:[['Seitstütz',3,'30 s / Seite'],['Dead Bug',3,'10 / Seite','langsam'],['Pallof Press mit Band',3,'10 / Seite'],['Bird Dog',3,'10 / Seite']]},
 tZ:{t:'Technik in Zeitlupe',d:'10 min',ex:[['Absitzen in Zeitlupe',3,'5 / Seite','Knie in Fußrichtung, Oberkörper aufrecht, Arme seitlich hoch'],['Kontrolliert aufstehen in die Grundstellung',3,'4 / Seite','langsam, ohne Hände'],['Seitschritte in Torwartstellung, langsam',3,'6 m / Richtung']]},
+lb:{t:'Laufband',d:'20 min',ex:[['Zügig gehen mit 8–10 % Steigung oder locker joggen',1,'20 min','etwas außer Atem, aber unterhalten geht noch']]},
 g2:{t:'Leichte Ausdauer',d:'10–15 min',ex:[['Spinning sehr locker',1,'10–15 min','du kannst dich dabei problemlos unterhalten'],['Spaziergang',1,'nach Lust']]},
 g3:{t:'Moderate Ausdauer',d:'30 min',ex:[['Spinning moderat',1,'20–30 min','etwas schneller atmen, aber nicht außer Puste'],['Spagat-Dehnung',2,'30 s je']]},
 i8:{t:'Spinning-Intervalle',d:'20 min',ex:[['30 s schnell / 90 s locker',8,'30 s']]},
@@ -196,9 +197,9 @@ const P={
 '2026-12-21':{p:'Hotel-Gym',t:'Beine + Intervalle',m:['hB','i6']},
 '2026-12-22':{p:'Hotel / Reise',t:'Schulter B kurz (optional)',m:['wS','sB:2'],n:'Nur wenn es zeitlich passt. Sonst morgen die Familien-Version nachholen.'},
 '2026-12-23':{p:'Familie',t:'Intervalle + Technik + Rumpf',m:['iL','tA','fR']},
-'2026-12-24':{p:'Familie',...FREE,n:'Feiertage frei, ohne schlechtes Gewissen.'},
-'2026-12-25':{p:'Familie',...FREE,n:'Feiertage frei, ohne schlechtes Gewissen.'},
-'2026-12-26':{p:'Familie',...FREE,n:'Feiertage frei, ohne schlechtes Gewissen.'},
+'2026-12-24':{p:'Familie',...FREE,n:'Heiligabend frei, ohne schlechtes Gewissen.'},
+'2026-12-25':{p:'Familie',t:'Kurz: Rumpf + Beweglichkeit',m:['fR','mobS'],n:'Ca. 25 min, passt gut vor das Festessen.'},
+'2026-12-26':{p:'Familie',t:'Kurz: Laufband + Beweglichkeit',m:['lb','mobS'],n:'Ca. 30 min.'},
 '2026-12-27':{p:'Familie',t:'Technik + Schulter',m:['tB','wS','fS']},
 '2026-12-28':{p:'Familie',t:'Beine + Rumpf',m:['fB','fR']},
 '2026-12-29':{p:'Rückreise',...FREE},
@@ -208,7 +209,7 @@ const P={
 '2027-01-02':{p:'Zuhause',t:'Beine – Schwerpunkt Sprünge',m:['wB','bS','bK:2'],n:'Kraftübungen nur je 2 Sätze.'},
 '2027-01-03':{p:'Zuhause',t:'Technik + Schulter A leicht',m:['tB','wS','sA'],n:'Leichtes Gewicht. Danach geht es wieder ins Training.'}
 };
-const COL={wS:'cs',sA:'cs',sB:'cs',fS:'cs',wB:'cb',bS:'cb',bK:'cb',hB:'cb',fB:'cb',rA:'cr',rB:'cr',fR:'cr',sp:'cq',fK:'cq',rk:'cq',akt:'cq',reg:'cz',loc:'cz',g2:'cz',g3:'ci',mobS:'cz',sL:'cs',rS:'cr',tZ:'ct',mob:'cz',i6:'ci',iL:'ci',i8:'ci',i10:'ci',tA:'ct',tB:'ct'};
+const COL={wS:'cs',sA:'cs',sB:'cs',fS:'cs',wB:'cb',bS:'cb',bK:'cb',hB:'cb',fB:'cb',rA:'cr',rB:'cr',fR:'cr',sp:'cq',fK:'cq',rk:'cq',akt:'cq',reg:'cz',loc:'cz',g2:'cz',g3:'ci',lb:'ci',mobS:'cz',sL:'cs',rS:'cr',tZ:'ct',mob:'cz',i6:'ci',iL:'ci',i8:'ci',i10:'ci',tA:'ct',tB:'ct'};
 const col=id=>`var(--${COL[id]||'cz'})`;
 const sCol=s=>s.m.some(x=>/^t[ABZ]/.test(x))?'var(--ct)':s.k==='game'?'var(--cg)':s.k==='hb'?'var(--ch)':s.k==='rest'?'var(--cz)':col(((s.m.find(x=>!/^w/.test(x))||s.m[0]||'')).split(':')[0]);
 const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'],WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
