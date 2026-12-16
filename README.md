@@ -1,6 +1,6 @@
 # Torwart-Plan
 
-Trainings-App für eine Handball-Torhüterin: Wochenpläne für Samstags- und Sonntagsspiele, Schulterplan A/B, Beine, Rumpf, Schnelligkeit, Weihnachtspause und Ideen für Pausen im Hallentraining.
+Trainings-App für eine Handball-Torhüterin: Tageskarte mit Check-in, abhakbaren Sätzen und Gewichtsempfehlung, Kalender für Winterpause und Saison, Signal-Trainer für Absitzen und Sternsprung, Mobility mit Timer, Ernährung, Statistik und Coach. Die Claude-Funktionen im Coach gehen nur in Claude, hier wird lokal auf dem Gerät gespeichert.
 
 Eine einzige HTML-Datei ohne Build-Schritt. Gehostet über GitHub Pages.
 
@@ -14,4 +14,4 @@ Abgehakte Sätze werden nur lokal auf dem Gerät gespeichert.
 
 ## Anpassen
 
-Übungen und Pläne stehen am Anfang des Skripts in `index.html` (`M` = Übungsblöcke, `W` = Wochenpläne, `P` = Pausenplan).
+Übungen und Pläne stehen am Anfang des Skripts in `index.html` (`EX` = Übungen, `SES` = Einheiten, `WIN` = Kalender bis 3.1., `SEAS` = Saisonwochen).
