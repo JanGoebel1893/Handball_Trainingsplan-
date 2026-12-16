@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Torhüterin Trainingsplan</title>
-<meta name="claude:search" content="Trainings-App für eine Handball-Torhüterin im Stil einer Vereins-Athleten-App: Tageskarte mit Fortschrittsring, abhakbare Übungen mit Sätzen und Gewichten, Kalender für Winterpause und Saison, Mobility mit Timer, Ernährung, Statistik und ein Coach mit Rückblick. Enthält Schulterplan, Beinkraft, Rumpf, Technik für Absitzen und Sternsprung mit Signal-Trainer und Ideen für Pausen im Hallentraining. Dunkelgrünes Kopfband mit Handballfeld-Linien.">
+<meta name="claude:search" content="Trainings-App für eine Handball-Torhüterin im Stil einer Vereins-Athleten-App: Tageskarte mit Fortschrittsring, abhakbare Übungen mit Sätzen und Gewichten, Kalender für Winterpause und Saison, Mobility mit Timer, Ernährung, Statistik und ein Coach mit Rückblick. Enthält Schulterplan, Beinkraft, Rumpf, Technik für Absitzen und Sternsprung mit Signal-Trainer und Ideen für Pausen im Hallentraining. Kopfband in Hallenblau mit weißen Spielfeldlinien, orangem Hallenboden-Rand und Handball-Symbol.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Torwart-Plan">
-<meta name="theme-color" content="#0d3b2a">
+<meta name="theme-color" content="#123a6b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday training tool, calm and precise like a pro club's athlete app
-   IDEA the goalkeeper's matchday card: a deep green header band with handball court lines, orange marks for what matters
+   IDEA the handball hall: court-blue header band with white court lines, orange hall-floor edge, ball mark next to the name
    PICTURE the day card: huge date, session stack, kcal figure and a progress ring that fills as exercises are ticked
-   COLOUR deep green #0d3b2a band, white / near-black ground, green legs, orange accent, blue shoulder, magenta technique
+   COLOUR court blue #123a6b band, hall-floor orange #f28c28 edge and accent, white / near-black ground, green for done
    TYPE Barlow Condensed 700 display + Inter text
    LAYOUT single column up to 760px, sticky bottom tab bar; phone first */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b110e);--ink:light-dark(#0f1512,#eef3ef);--mut:light-dark(#5a6660,#97a69d);
---card:light-dark(#f3f6f3,#131c17);--card2:light-dark(#e8eee9,#1a251f);--line:light-dark(#dbe3dd,#24312a);
---band:#0d3b2a;--band2:#0a2f21;--chalk:#eaf5ee;--grn:light-dark(#12804f,#3ccf86);--acc:light-dark(#e64a12,#ff6a33);
+--bg:light-dark(#ffffff,#0a0f17);--ink:light-dark(#0f1520,#eef2f8);--mut:light-dark(#5a6372,#98a3b5);
+--card:light-dark(#f3f5f9,#121a26);--card2:light-dark(#e6ebf3,#1a2433);--line:light-dark(#dae1ec,#243145);
+--band:#123a6b;--band2:#0d2c54;--chalk:#eef4fb;--court:light-dark(#1d5fa8,#7cb4e3);--floor:#f28c28;--grn:light-dark(#12804f,#3ccf86);--acc:light-dark(#d9661a,#ff9a4a);
 --blue:light-dark(#2b5d86,#7cb4e3);--teal:light-dark(#0f7c80,#4fd1d6);--rest:light-dark(#8a958f,#6f7d75);--te:light-dark(#a21caf,#e879f9);
 --r:16px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,11 +35,11 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-se
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 120px max(16px,env(safe-area-inset-right,0px))}
-.band{background:var(--band);color:var(--chalk);position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
-.band svg.pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.band{background:var(--band);color:var(--chalk);position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px);border-bottom:6px solid var(--floor)}
+.band svg.pitch{position:absolute;inset:0;width:100%;height:100%;opacity:.2;pointer-events:none}
 .band .in{position:relative;max-width:760px;margin:0 auto;padding:18px 16px 20px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}
+.brand{font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;display:flex;align-items:center;gap:8px}.brand svg{width:22px;height:22px;flex:none}
 .sync{font-size:13px;opacity:.8;display:flex;align-items:center;gap:6px}
 .sync i{width:8px;height:8px;border-radius:50%;background:#7fe0a8;display:inline-block}
 .sync.off i{background:#ffb27f}
@@ -78,7 +78,7 @@ section{margin-top:22px}
 .sess{margin-top:14px;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:var(--bg)}
 .sh{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--card)}
 .tag{flex:none;min-width:46px;height:34px;padding:0 8px;border-radius:10px;display:grid;place-items:center;font:700 18px/1 "Barlow Condensed",sans-serif;color:#fff}
-.k-U{background:var(--grn)}.k-O{background:var(--blue)}.k-P,.k-T,.k-GAME{background:var(--acc)}.k-A{background:var(--teal)}.k-R,.k-X{background:var(--rest)}.k-M{background:#7a5bd6}.k-C{background:#b0447a}.k-TE{background:var(--te)}
+.k-U{background:var(--grn)}.k-O{background:var(--court)}.k-P,.k-T,.k-GAME{background:var(--acc)}.k-A{background:var(--teal)}.k-R,.k-X{background:var(--rest)}.k-M{background:#7a5bd6}.k-C{background:#b0447a}.k-TE{background:var(--te)}
 .sh .t{flex:1}
 .sh .t b{display:block;font-weight:600;line-height:1.25}
 .sh .t span{font-size:13px;color:var(--mut)}
@@ -109,7 +109,7 @@ section{margin-top:22px}
 .note.g{background:color-mix(in srgb,var(--grn) 10%,var(--bg));border-color:color-mix(in srgb,var(--grn) 35%,var(--line))}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px}
-.btn.p{background:var(--grn);border-color:var(--grn);color:#fff}
+.btn.p{background:var(--court);border-color:var(--court);color:#fff}
 .btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.on{outline:2px solid var(--ink);outline-offset:1px}
 .btn[disabled]{opacity:.5;cursor:default}
@@ -161,7 +161,7 @@ textarea.i{min-height:96px;resize:vertical}
 .tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .tab{border:0;background:none;min-height:60px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer}
 .tab svg{width:22px;height:22px}
-.tab.on{color:var(--grn)}
+.tab.on{color:var(--court)}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1}
 .prev{margin-top:12px}
@@ -176,7 +176,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 </head>
 <body>
 <div class="band" id="band">
-<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="-10" y="20" width="420" height="260"/><line x1="200" y1="20" x2="200" y2="280"/><path d="M-10 70a90 90 0 0 1 0 160"/><path d="M-10 40a125 125 0 0 1 0 220" stroke-dasharray="8 8"/><path d="M410 70a90 90 0 0 0 0 160"/><path d="M410 40a125 125 0 0 0 0 220" stroke-dasharray="8 8"/><circle cx="200" cy="150" r="3" fill="#fff"/></g></svg>
+<svg class="pitch" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="-10" y="20" width="420" height="260"/><line x1="200" y1="20" x2="200" y2="280"/><path d="M-10 70a90 90 0 0 1 0 160"/><path d="M-10 40a125 125 0 0 1 0 220" stroke-dasharray="8 8"/><path d="M410 70a90 90 0 0 0 0 160"/><path d="M410 40a125 125 0 0 0 0 220" stroke-dasharray="8 8"/><line x1="96" y1="142" x2="96" y2="158" stroke-width="3"/><line x1="304" y1="142" x2="304" y2="158" stroke-width="3"/><rect x="-10" y="132" width="14" height="36" stroke-width="3"/><rect x="396" y="132" width="14" height="36" stroke-width="3"/></g></svg>
 <div class="in" id="head"></div>
 </div>
 <main class="wrap" id="main"><p class="muted" style="margin-top:24px">Plan wird geladen …</p></main>
@@ -554,11 +554,11 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 function ring(d,n){const r=46,c=2*Math.PI*r,f=n?d/n:0;return`<div class="ring" aria-label="${d} von ${n} Übungen"><svg viewBox="0 0 108 108"><circle cx="54" cy="54" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle cx="54" cy="54" r="${r}" fill="none" stroke="#3ccf86" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}"/></svg><b><span>${n?Math.round(f*100)+'%':'–'}<small>${n?d+'/'+n+' erledigt':'Ruhetag'}</small></span></b></div>`}
 function head(){
   const ds=ui.date,p=plan(ds),g=progress(ds),wk=mon(ds);
-  let h=`<div class="top"><div class="brand">Torwart-Plan</div><div class="sync${online?'':' off'}" id="sync"><i></i> ${online?'Synchronisiert':'Lokal gespeichert'}</div></div>`;
+  let h=`<div class="top"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="var(--floor)" stroke="none"/><circle cx="12" cy="12" r="9.5"/><path d="M4 8.5c3 1.5 13 1.5 16 0M4 15.5c3-1.5 13-1.5 16 0M12 2.5c-2.5 3-2.5 16 0 19"/></svg>Torwart-Plan</div><div class="sync${online?'':' off'}" id="sync"><i></i> ${online?'Synchronisiert':'Lokal gespeichert'}</div></div>`;
   if(ui.tab==='heute'){
     h+=`<div class="nav"><button class="ibtn" data-act="prev" aria-label="Vortag">${ICO.l}</button><button class="ibtn" data-act="next" aria-label="Nächster Tag">${ICO.r}</button>${ds!==TODAY?'<button class="pill" style="border:0;cursor:pointer;min-height:36px" data-act="today">Zu heute</button>':''}<span style="flex:1"></span>${p?`<span class="pill">${esc(p.phase)}</span><span class="pill">${esc(p.place)}</span>`:''}</div>`;
     h+=`<div class="hero"><div><div style="opacity:.8;font-weight:600">${ds===TODAY?'Heute · ':''}${WDL[dow(ds)]}</div><h1>${fd(ds)}</h1><div style="opacity:.85;margin-top:4px">${p?esc(p.list.filter(e=>!e.opt).map(e=>sessOf(e).t).join(' + ')):'Kein Plan für diesen Tag'}</div></div>${ring(g.d,g.n)}</div>`;
-    {const q=quote(ds);h+=`<div style="margin-top:14px;padding:12px 14px;border-left:3px solid #ff6a33;background:#0a2f21;border-radius:0 12px 12px 0"><div style="font-weight:600;line-height:1.4">„${esc(q[0])}“</div>${q[1]?`<div class="small" style="opacity:.75;margin-top:2px">${esc(q[1])} (frei übersetzt)</div>`:''}</div>`}
+    {const q=quote(ds);h+=`<div style="margin-top:14px;padding:12px 14px;border-left:3px solid var(--floor);background:var(--band2);border-radius:0 12px 12px 0"><div style="font-weight:600;line-height:1.4">„${esc(q[0])}“</div>${q[1]?`<div class="small" style="opacity:.75;margin-top:2px">${esc(q[1])} (frei übersetzt)</div>`:''}</div>`}
     h+=`<div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=add(wk,i),st=dayState(d);return`<button class="wd${d===ds?' sel':''}" data-act="go" data-d="${d}"><span>${WD[i]}</span><b>${pd(d).getDate()}</b><i class="${st==='done'?'ok':st==='skip'||st==='sick'?'no':st==='plan'||st==='open'?'pl':''}"></i></button>`}).join('')}</div>`;
   }else{
     const t={kalender:'Kalender',mobility:'Mobility',statistik:'Statistik',coach:'Coach',essen:'Ernährung'}[ui.tab];
