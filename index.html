@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Torhüterin Trainingsplan</title>
-<meta name="claude:search" content="Trainings-App für eine Handball-Torhüterin im Stil einer Vereins-Athleten-App: Tageskarte mit Fortschrittsring, abhakbare Übungen mit Sätzen und Gewichten, Kalender für Winterpause und Saison, Mobility mit Timer, Ernährung, Statistik und ein Coach mit Rückblick. Enthält Schulterplan, Beinkraft, Rumpf, Technik für Absitzen und Sternsprung mit Signal-Trainer und Ideen für Pausen im Hallentraining. Kopfband in Hallenblau mit weißen Spielfeldlinien, orangem Hallenboden-Rand und Handball-Symbol.">
+<meta name="claude:search" content="Trainings-App für eine Handball-Torhüterin im Stil einer Vereins-Athleten-App: Tageskarte mit Fortschrittsring, abhakbare Übungen mit Sätzen und Gewichten, Kalender für Winterpause und Saison, Mobility mit Timer, Statistik und ein Coach mit Rückblick. Enthält Schulterplan, Beinkraft, Rumpf, Technik für Absitzen und Sternsprung mit Signal-Trainer und Ideen für Pausen im Hallentraining. Kopfband in Hallenblau mit weißen Spielfeldlinien, orangem Hallenboden-Rand und Handball-Symbol.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -18,7 +18,7 @@
 <style>
 /* VOICE everyday training tool, calm and precise like a pro club's athlete app
    IDEA the handball hall: court-blue header band with white court lines, orange hall-floor edge, ball mark next to the name
-   PICTURE the day card: huge date, session stack, kcal figure and a progress ring that fills as exercises are ticked
+   PICTURE the day card: huge date, session stack and a progress ring that fills as exercises are ticked
    COLOUR court blue #123a6b band, hall-floor orange #f28c28 edge and accent, white / near-black ground, green for done
    TYPE Barlow Condensed 700 display + Inter text
    LAYOUT single column up to 760px, sticky bottom tab bar; phone first */
@@ -158,7 +158,7 @@ textarea.i{min-height:96px;resize:vertical}
 .lift svg{width:90px;height:30px}
 .lift b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tab{border:0;background:none;min-height:60px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer}
 .tab svg{width:22px;height:22px}
 .tab.on{color:var(--court)}
@@ -259,7 +259,7 @@ mcars:['Hüftkreisen','Im Stand Knie langsam in größtmöglichem Kreis bewegen.
 mopen:['Open Book','Seitlage, Knie angewinkelt, oberen Arm weit nach hinten aufdrehen.','open book thoracic rotation','m'],
 mpig:['Taube','Vorderes Bein angewinkelt vor dem Körper, hinteres gestreckt.','pigeon stretch','m'],
 team:['Handballtraining','Nach Plan der Trainerin oder des Trainers. Ideen für Pausen: Reiter Mobility → In der Halle.','',''],
-game:['Spiel','Spieltag-Essen: Hauptmahlzeit 3–4 h vorher, Snack 1–1,5 h vorher, nach dem Spiel Eiweiß + Kohlenhydrate.','',''],
+game:['Spiel','Normales Torwart-Aufwärmen mit der Mannschaft.','',''],
 walk:['Locker bewegen','Spaziergang, locker bewegen.','',''],
 rest:['Ruhetag','10–15 min Mobility, früh schlafen.','','']
 };
@@ -383,7 +383,6 @@ const TABS=[
 ['heute','Heute','<path d="M4 9h16M7 3v4M17 3v4"/><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M9 14l2 2 4-4"/>'],
 ['kalender','Kalender','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 14h2M12 14h2M8 17h2M12 17h2"/>'],
 ['mobility','Mobility','<circle cx="12" cy="5" r="2"/><path d="M5 10l7 2 7-2M12 12v4l-4 5M12 16l4 5"/>'],
-['essen','Essen','<path d="M7 3v8a3 3 0 0 0 3 3v7M4 3v5a3 3 0 0 0 3 3M10 3v5"/><path d="M17 21V3c-2 1-3 4-3 7s1 4 3 4"/>'],
 ['statistik','Statistik','<path d="M5 20V10M12 20V4M19 20v-7"/>'],
 ['coach','Coach','<path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/>']
 ];
@@ -561,8 +560,8 @@ function head(){
     {const q=quote(ds);h+=`<div style="margin-top:14px;padding:12px 14px;border-left:3px solid var(--floor);background:var(--band2);border-radius:0 12px 12px 0"><div style="font-weight:600;line-height:1.4">„${esc(q[0])}“</div>${q[1]?`<div class="small" style="opacity:.75;margin-top:2px">${esc(q[1])} (frei übersetzt)</div>`:''}</div>`}
     h+=`<div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=add(wk,i),st=dayState(d);return`<button class="wd${d===ds?' sel':''}" data-act="go" data-d="${d}"><span>${WD[i]}</span><b>${pd(d).getDate()}</b><i class="${st==='done'?'ok':st==='skip'||st==='sick'?'no':st==='plan'||st==='open'?'pl':''}"></i></button>`}).join('')}</div>`;
   }else{
-    const t={kalender:'Kalender',mobility:'Mobility',statistik:'Statistik',coach:'Coach',essen:'Ernährung'}[ui.tab];
-    const sub={kalender:'Winterpause, Saison und eigene Pläne',mobility:'Routinen mit Timer und Ideen für die Halle',statistik:'Einheiten, Erholung und Kraft',coach:'Rückblick, Spiele, Körper und Pläne',essen:'Richtwert, Essensplan, Einkauf, Rezepte'}[ui.tab];
+    const t={kalender:'Kalender',mobility:'Mobility',statistik:'Statistik',coach:'Coach'}[ui.tab];
+    const sub={kalender:'Winterpause, Saison und eigene Pläne',mobility:'Routinen mit Timer und Ideen für die Halle',statistik:'Einheiten, Erholung und Kraft',coach:'Rückblick, Spiele, Körper und Pläne'}[ui.tab];
     h+=`<div style="margin-top:14px"><h1>${t}</h1><div style="opacity:.85">${sub}</div></div>`;
   }
   $('#head').innerHTML=h;
@@ -570,14 +569,11 @@ function head(){
 function vHeute(){
   const ds=ui.date,p=plan(ds);
   if(!p)return`<section><div class="empty">Für diesen Tag gibt es noch keinen Plan. Der Plan beginnt am 7. Dez. 2026.<br><br><button class="btn p" data-act="today">Zu heute</button></div></section>`;
-  const ki=kInfo(ds),m=mac(ki.k),ch=p.dd.chk||{},skS=p.dd.skipS||{},pains=activePains(ds);
+  const ch=p.dd.chk||{},skS=p.dd.skipS||{},pains=activePains(ds);
   let h=`<section>`+ciCard(ds);
   if(pains.length)h+=`<button class="note" style="display:block;width:100%;text-align:left;cursor:pointer;margin-top:12px" data-act="tab" data-v="coach" data-c="body"><b>Zwickt: ${pains.map(x=>esc(PR[x.r][0])+' '+x.lvl+'/10').join(', ')}</b><br><span class="small">Betroffene Übungen sind markiert und haben Alternativen. ${pains.some(x=>x.lvl>=6)?'Ab 6/10: nicht belasten, abklären lassen.':''}</span></button>`;
-  {const ea=p.dd.eaten,df=ea!=null&&ki.k!=null?ea-ki.k:null;h+=`<button class="card" style="margin-top:12px;width:100%;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px" data-act="tab" data-v="essen"><span><span class="small muted" style="font-weight:600;display:block">Essen heute (Richtwert)</span><b style="font:700 30px/1.1 'Barlow Condensed',sans-serif">${fk(ki.k)}${ki.k!=null?' kcal':''}</b>${m?`<span class="small muted" style="display:block">${m.P} g Eiweiß · ${m.C} g Kohlenhydrate</span>`:''}</span><span class="small" style="text-align:right;font-weight:600;color:${df==null?'var(--mut)':Math.abs(df)<=200?'var(--grn)':df<0?'var(--acc)':'var(--blue)'}">${df==null?'Eintragen ›':(ea.toLocaleString('de-DE')+' gegessen ›')}</span></button>`}
   const notes=[];
   if(PHASE[p.phase])notes.push(PHASE[p.phase]);
-  if(p.list.some(e=>e.s==='GAME'))notes.push('Spieltag: Hauptmahlzeit 3–4 h vor Anpfiff (Nudeln/Reis, wenig Fett), 1–1,5 h vorher Banane + 500 ml trinken, danach Eiweiß + Kohlenhydrate.');
-  const nx=plan(add(ds,1));if(nx&&nx.list.some(e=>e.s==='GAME'))notes.push('Morgen Spiel: heute etwas weniger Fett, mehr Kohlenhydrate.');
   h+=notes.length?`<div class="note g">${notes.map(esc).join('<br>')}</div>`:'';
   h+=`</section>`;
   p.list.forEach((e,si)=>{
@@ -596,14 +592,14 @@ function vHeute(){
     });
     h+=`</div>`;
   });
-  (p.dd.extras||[]).forEach((x,i)=>{const q=x.ex&&EX[x.ex]&&EX[x.ex][2]?EX[x.ex][2]:x.name+' Übung';h+=`<div class="sess"><div class="sh"><span class="tag k-C">+</span><div class="t"><b>${esc(x.name)}</b><span>${esc(x.sets||'')}${x.min?' · '+x.min+' min · +'+xCost(x,ds)+' kcal':' · Dauer fehlt, keine kcal'}${x.note?' · '+esc(x.note):''}</span>${musLine(x.ex||'')}<div><a class="vid" href="${yt(q)}" target="_blank" rel="noopener">${ICO.play} Video</a></div></div><button class="btn" data-act="xdel" data-i="${i}" aria-label="Ergänzung löschen">Löschen</button></div></div>`});
+  (p.dd.extras||[]).forEach((x,i)=>{const q=x.ex&&EX[x.ex]&&EX[x.ex][2]?EX[x.ex][2]:x.name+' Übung';h+=`<div class="sess"><div class="sh"><span class="tag k-C">+</span><div class="t"><b>${esc(x.name)}</b><span>${esc(x.sets||'')}${x.min?' · '+x.min+' min':''}${x.note?' · '+esc(x.note):''}</span>${musLine(x.ex||'')}<div><a class="vid" href="${yt(q)}" target="_blank" rel="noopener">${ICO.play} Video</a></div></div><button class="btn" data-act="xdel" data-i="${i}" aria-label="Ergänzung löschen">Löschen</button></div></div>`});
   const hasTeam=p.list.some(e=>e.s==='TEAM');
   h+=`<section><h3>Wie lief der Tag?</h3><div class="btns">${[['done','Erledigt','p'],['skip','Ausgefallen',''],['sick','Krank',''],...(hasTeam?[['team','Training fiel aus','']]:[])].map(b=>`<button class="btn ${b[2]}${p.st===b[0]?' on':''}" data-act="st" data-v="${b[0]}">${b[1]}</button>`).join('')}${p.st?'<button class="btn" data-act="st" data-v="">Zurücksetzen</button>':''}</div>`;
   const sg=suggestion(ds,p);
   if(sg){h+=`<div class="note">${esc(sg.t)}${sg.c?`<div class="btns"><button class="btn a" data-act="move" data-c="${sg.c}" data-s="${esc(sg.s)}">Auf ${fd(sg.c)} verschieben</button></div>`:''}</div>`}
   if(p.dd.movedTo)h+=`<div class="note g">Nachgeholt am ${fd(p.dd.movedTo)}.</div>`;
   h+=`<p class="small muted" style="margin-top:10px">4 von 5 Einheiten pro Woche = voll auf Kurs. Ein ausgefallener Tag ändert am Ergebnis nichts.</p></section>`;
-  h+=`<section><details class="card"><summary style="cursor:pointer;font-weight:600;min-height:28px">+ Übung ergänzen</summary><div style="margin-top:10px"><label class="f">Übung aus der Liste<select class="i" id="xSel"><option value="">Eigene Übung (unten eintippen)</option>${[['k','Kraft'],['j','Sprünge'],['o','Rumpf, Schulter, Technik & Sonstiges'],['m','Mobility']].map(g=>`<optgroup label="${g[1]}">${Object.entries(EX).filter(([k,x])=>x[3]===g[0]&&!['w','wsh'].includes(k)).sort((a,b)=>a[1][0].localeCompare(b[1][0],'de')).map(([k,x])=>`<option value="${k}">${esc(x[0])}</option>`).join('')}</optgroup>`).join('')}</select></label><div class="grid2" style="margin-top:10px"><label class="f">Eigene Übung<input class="i" id="xN" placeholder="nur wenn nicht in der Liste"></label><label class="f">Sätze × Wdh.<input class="i" id="xS" placeholder="3×8"></label><label class="f">Dauer (min, mit Pausen)<input class="i" id="xM" inputmode="numeric" placeholder="z. B. 20"></label><label class="f">Art (nur bei eigener Übung)<select class="i" id="xI">${INT.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label></div><p class="small muted" style="margin:8px 0 0">Kalorien = (MET − 1) × Körpergewicht × Dauer. Ohne Dauer wird nichts angerechnet.</p><label class="f" style="margin-top:10px">Notiz<input class="i" id="xT" placeholder="optional"></label><div class="btns"><button class="btn p" data-act="xadd">Hinzufügen</button></div></div></details></section>`;
+  h+=`<section><details class="card"><summary style="cursor:pointer;font-weight:600;min-height:28px">+ Übung ergänzen</summary><div style="margin-top:10px"><label class="f">Übung aus der Liste<select class="i" id="xSel"><option value="">Eigene Übung (unten eintippen)</option>${[['k','Kraft'],['j','Sprünge'],['o','Rumpf, Schulter, Technik & Sonstiges'],['m','Mobility']].map(g=>`<optgroup label="${g[1]}">${Object.entries(EX).filter(([k,x])=>x[3]===g[0]&&!['w','wsh'].includes(k)).sort((a,b)=>a[1][0].localeCompare(b[1][0],'de')).map(([k,x])=>`<option value="${k}">${esc(x[0])}</option>`).join('')}</optgroup>`).join('')}</select></label><div class="grid2" style="margin-top:10px"><label class="f">Eigene Übung<input class="i" id="xN" placeholder="nur wenn nicht in der Liste"></label><label class="f">Sätze × Wdh.<input class="i" id="xS" placeholder="3×8"></label><label class="f">Dauer (min, mit Pausen)<input class="i" id="xM" inputmode="numeric" placeholder="z. B. 20"></label></div><label class="f" style="margin-top:10px">Notiz<input class="i" id="xT" placeholder="optional"></label><div class="btns"><button class="btn p" data-act="xadd">Hinzufügen</button></div></div></details></section>`;
   return h;
 }
 /* ---------- Körper, Tausch, Coach ---------- */
@@ -622,7 +618,7 @@ function vCoach(){const c=ui.coach||'review';
   let h=`<section><div class="seg">${[['review','Rückblick'],['games','Spiele'],['body','Körper'],['plans','Pläne']].map(o=>`<button class="${c===o[0]?'on':''}" data-act="coachv" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></section>`;
   if(c==='plans')return h+vPlan();
   if(c==='review'){const wk=mon(TODAY),w=ui.rw||add(wk,-7);const r=(S.coach.reviews||{})[w];
-    h+=`<section><div class="card"><div class="seg" style="margin-bottom:10px">${[[add(wk,-7),'Letzte Woche'],[wk,'Diese Woche']].map(o=>`<button class="${w===o[0]?'on':''}" data-act="rweek" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><div class="small muted">${fd(w)} – ${fd(add(w,6))}<br>Claude fasst Einheiten, Check-ins, Essen, Beschwerden und Spiele zusammen und gibt dir Tipps für die nächste Woche.</div><div class="btns"><button class="btn a" data-act="rgen" ${ui.busy||!sample?'disabled':''}>${ui.busy==='review'?'Claude schreibt …':r?'Neu erstellen':'Rückblick erstellen'}</button></div>${sample?'':'<p class="small muted">Nur in Claude verfügbar.</p>'}</div>${r?`<div class="card" style="margin-top:12px"><div class="small muted" style="font-weight:600;margin-bottom:6px">Erstellt am ${fd(r.d)}</div>${esc(r.t).replace(/\n/g,'<br>')}</div>`:''}</section>`;return h}
+    h+=`<section><div class="card"><div class="seg" style="margin-bottom:10px">${[[add(wk,-7),'Letzte Woche'],[wk,'Diese Woche']].map(o=>`<button class="${w===o[0]?'on':''}" data-act="rweek" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><div class="small muted">${fd(w)} – ${fd(add(w,6))}<br>Claude fasst Einheiten, Check-ins, Beschwerden und Spiele zusammen und gibt dir Tipps für die nächste Woche.</div><div class="btns"><button class="btn a" data-act="rgen" ${ui.busy||!sample?'disabled':''}>${ui.busy==='review'?'Claude schreibt …':r?'Neu erstellen':'Rückblick erstellen'}</button></div>${sample?'':'<p class="small muted">Nur in Claude verfügbar.</p>'}</div>${r?`<div class="card" style="margin-top:12px"><div class="small muted" style="font-weight:600;margin-bottom:6px">Erstellt am ${fd(r.d)}</div>${esc(r.t).replace(/\n/g,'<br>')}</div>`:''}</section>`;return h}
   if(c==='games'){const g=(S.coach.games||[]).slice().sort((a,b)=>a.d<b.d?1:-1);let lg=TODAY;for(let i=0;i<10;i++){const q=plan(add(TODAY,-i));if(q&&q.list.some(e=>e.s==='GAME')){lg=add(TODAY,-i);break}}
     const f=ui.gf||{};
     h+=`<section><details class="card" ${g.length?'':'open'}><summary style="cursor:pointer;font-weight:600;min-height:28px">+ Spiel-Notiz</summary><div class="grid2" style="margin-top:10px"><label class="f">Datum<input class="i" type="date" id="gD" value="${lg}"></label><label class="f">Gegner<input class="i" id="gO" placeholder="z. B. TV …"></label><label class="f">Paraden / Würfe<input class="i" id="gG" placeholder="z. B. 12/30"></label></div>${GR.map(q=>`<div style="margin-top:8px"><div class="small"><b>${q[1]}</b> <span class="muted">1 schwach · 5 stark</span></div><div class="seg" style="margin-top:4px;flex-wrap:nowrap">${[1,2,3,4,5].map(n=>`<button style="flex:1;padding:0" class="${f[q[0]]===n?'on':''}" data-act="gr" data-q="${q[0]}" data-v="${n}">${n}</button>`).join('')}</div></div>`).join('')}<label class="f" style="margin-top:10px">Lief gut<input class="i" id="gP" placeholder="z. B. zwei Siebenmeter gehalten"></label><label class="f" style="margin-top:10px">Verbessern<input class="i" id="gM" placeholder="z. B. flache Bälle von außen"></label><div class="btns"><button class="btn p" data-act="gadd">Speichern</button></div></details>`;
@@ -636,8 +632,8 @@ function vCoach(){const c=ui.coach||'review';
     return h+`</section>`}
   return h}
 function gameTxt(x){return x.d+(x.o?' gegen '+x.o:'')+(x.ga?', Paraden '+x.ga:'')+', '+GR.filter(q=>x[q[0]]).map(q=>q[1]+' '+x[q[0]]+'/5').join(', ')+(x.p?', gut: '+x.p:'')+(x.m?', verbessern: '+x.m:'')}
-function weekSummary(w){const L=[];for(let i=0;i<7;i++){const d=add(w,i),p=plan(d);if(!p)continue;const dd=S.days[d]||{},g=progress(d),ev=ciEval(dd.ci),k=kInfo(d).k;
-  L.push(`${WD[i]} ${d}: ${p.list.filter(e=>!e.opt).map(e=>sessOf(e).t).join(' + ')} | Status: ${dd.status||'-'} | erledigt ${g.d}/${g.n} Übungen${(dd.extras||[]).length?' | ergänzt: '+dd.extras.map(x=>x.name).join(', '):''}${ev?` | Check-in ${ev.lv==='g'?'grün':ev.lv==='y'?'gelb':'rot'} (Schlaf ${dd.ci.s}, Energie ${dd.ci.e}, Muskelkater Beine ${dd.ci.mb}, Oberkörper ${dd.ci.mo}, Kopf ${dd.ci.k}${dd.ci.h?', '+dd.ci.h+' h Schlaf':''})`:''} | Richtwert ${k??'frei'} kcal${dd.eaten?', gegessen '+dd.eaten:''}`)}
+function weekSummary(w){const L=[];for(let i=0;i<7;i++){const d=add(w,i),p=plan(d);if(!p)continue;const dd=S.days[d]||{},g=progress(d),ev=ciEval(dd.ci);
+  L.push(`${WD[i]} ${d}: ${p.list.filter(e=>!e.opt).map(e=>sessOf(e).t).join(' + ')} | Status: ${dd.status||'-'} | erledigt ${g.d}/${g.n} Übungen${(dd.extras||[]).length?' | ergänzt: '+dd.extras.map(x=>x.name).join(', '):''}${ev?` | Check-in ${ev.lv==='g'?'grün':ev.lv==='y'?'gelb':'rot'} (Schlaf ${dd.ci.s}, Energie ${dd.ci.e}, Muskelkater Beine ${dd.ci.mb}, Oberkörper ${dd.ci.mo}, Kopf ${dd.ci.k}${dd.ci.h?', '+dd.ci.h+' h Schlaf':''})`:''}`)}
   const pains=(S.coach.pains||[]).filter(x=>x.start<=add(w,6)&&(!x.end||x.end>=w)).map(x=>PR[x.r][0]+' '+x.lvl+'/10 seit '+x.start+(x.end?' bis '+x.end:''));
   const games=(S.coach.games||[]).filter(x=>x.d>=w&&x.d<=add(w,6)).map(gameTxt);
   return L.join('\n')+(pains.length?'\nBeschwerden: '+pains.join('; '):'')+(games.length?'\nSpiele: '+games.join('; '):'')}
@@ -683,16 +679,15 @@ function vFood(){const ds=ui.date,p=plan(ds),c=ui.food||'tag';
   h+=`<section>${['B','L','D'].map(s=>`<h3 style="margin-top:16px">${{B:'Frühstück',L:'Mittag',D:'Abendessen'}[s]}</h3>`+ML[s].map(m=>`<div class="sess"><div class="sh"><div class="t"><b>${esc(m.n)}</b><span>${mealBase(m)} kcal · ${m.i.reduce((a,x)=>a+x[4],0)} g Eiweiß (Grundportion)</span></div></div><div class="row" style="grid-template-columns:1fr;padding-left:16px"><div class="small">${m.i.map(x=>`${fmtQ(x[1],x[2])} ${esc(x[0])}`).join(' · ')}<div class="muted" style="margin-top:4px">${esc(m.p)}</div></div></div></div>`).join('')).join('')}<p class="small muted" style="margin-top:10px">Nährwerte sind Durchschnittswerte. Der Essensplan passt die Mengen an den Tagesrichtwert an.</p></section>`;
   return h}
 function vKal(){
-  let h=`<section><div class="card"><h3 style="font-size:20px">Saison ab 4.1.</h3><p class="small muted" style="margin:4px 0 10px">Training Dienstag und Donnerstag. Wähle den Spieltag, Gym, Schulterplan, Technik und Ruhetag verteilt die App passend.</p><div class="seg">${[['sa','Spiel am Samstag'],['so','Spiel am Sonntag']].map(o=>`<button class="${(S.settings.game||'sa')===o[0]?'on':''}" data-act="game" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><div class="card" style="margin-top:12px;background:var(--bg)"><div class="small muted" style="font-weight:600;margin-bottom:6px">So sieht deine Saisonwoche aus</div>${seasonWeek().map((x,i)=>`<div class="wk" style="grid-template-columns:2.2em minmax(0,1fr) 3.6em"><b style="text-align:left">${WD[i]}</b><span class="small">${x.list.map(e=>{const n=norm(e);return esc(SES[n.s].t)+(n.opt?' (optional)':'')}).join(' + ')}</span><b>${x.kcal.toLocaleString('de-DE')}</b></div>`).join('')}<div class="small muted" style="margin-top:6px">Wechselt der Spieltag von Sonntag auf Samstag, kommt der Schulterplan B in der Woche verkürzt nach der Beineinheit dran.</div></div></div></section>`;
+  let h=`<section><div class="card"><h3 style="font-size:20px">Saison ab 4.1.</h3><p class="small muted" style="margin:4px 0 10px">Training Dienstag und Donnerstag. Wähle den Spieltag, Gym, Schulterplan, Technik und Ruhetag verteilt die App passend.</p><div class="seg">${[['sa','Spiel am Samstag'],['so','Spiel am Sonntag']].map(o=>`<button class="${(S.settings.game||'sa')===o[0]?'on':''}" data-act="game" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><div class="card" style="margin-top:12px;background:var(--bg)"><div class="small muted" style="font-weight:600;margin-bottom:6px">So sieht deine Saisonwoche aus</div>${seasonWeek().map((x,i)=>`<div class="wk" style="grid-template-columns:2.2em minmax(0,1fr)"><b style="text-align:left">${WD[i]}</b><span class="small">${x.list.map(e=>{const n=norm(e);return esc(SES[n.s].t)+(n.opt?' (optional)':'')}).join(' + ')}</span></div>`).join('')}<div class="small muted" style="margin-top:6px">Wechselt der Spieltag von Sonntag auf Samstag, kommt der Schulterplan B in der Woche verkürzt nach der Beineinheit dran.</div></div></div></section>`;
   let start=add(mon(TODAY),-7);if(start<'2026-12-07')start='2026-12-07';
   let end=add(mon(TODAY),7*6);if(end<'2027-01-18')end='2027-01-18';
   for(let w=start;w<end;w=add(w,7)){
     const days=[0,1,2,3,4,5,6].map(i=>add(w,i)).filter(d=>plan(d));
     if(!days.length)continue;
-    const kc=days.map(d=>kInfo(d).k).filter(k=>k!=null);
-    h+=`<div class="cal-w"><h3>${fd(w)} – ${fd(add(w,6))}<span>Ø ${kc.length?Math.round(kc.reduce((a,b)=>a+b,0)/kc.length).toLocaleString('de-DE'):'–'} kcal</span></h3>`;
+    h+=`<div class="cal-w"><h3>${fd(w)} – ${fd(add(w,6))}</h3>`;
     days.forEach(d=>{const p=plan(d),st=dayState(d);
-      h+=`<button class="cd${d===TODAY?' today':''}" data-act="open" data-d="${d}"><span class="d">${pd(d).getDate()}<small>${WD[dow(d)]}</small></span><span class="ss">${p.list.map(e=>{const s=sessOf(e);return`<span class="tag k-${s.k}" title="${esc(s.t)}">${esc(lbl(e))}</span>`}).join('')}<em>${esc(p.list.filter(e=>!e.opt).map(e=>sessOf(e).t).join(', '))}</em></span><span class="kk"><b>${fk(kInfo(d).k)}</b>${esc(p.place)}${['done','skip','sick','team'].includes(st)?`<span class="st ${st}"></span>`:''}</span></button>`});
+      h+=`<button class="cd${d===TODAY?' today':''}" data-act="open" data-d="${d}"><span class="d">${pd(d).getDate()}<small>${WD[dow(d)]}</small></span><span class="ss">${p.list.map(e=>{const s=sessOf(e);return`<span class="tag k-${s.k}" title="${esc(s.t)}">${esc(lbl(e))}</span>`}).join('')}<em>${esc(p.list.filter(e=>!e.opt).map(e=>sessOf(e).t).join(', '))}</em></span><span class="kk">${esc(p.place)}${['done','skip','sick','team'].includes(st)?`<span class="st ${st}"></span>`:''}</span></button>`});
     h+=`</div>`;
   }
   return h+`<p class="small muted" style="margin-top:14px">Tippe auf einen Tag, um die Übungen zu sehen. Grün = erledigt, orange = ausgefallen oder krank.</p>`;
@@ -719,21 +714,14 @@ function mobNext(){const r=MOBR.find(x=>x.id===ui.mob.id);if(ui.mob.idx+1>=r.i.l
 function vStat(){
   const wk=mon(TODAY);let h=`<section class="stat">`;
   const wkS=weekStats(wk);
-  const ws=Object.keys(S.weights).sort();const lastW=ws.length?S.weights[ws[ws.length-1]]:null;
-  const avg=(a,b)=>{const v=ws.filter(d=>d>=a&&d<=b).map(d=>S.weights[d]);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
-  const a1=avg(add(wk,-7),add(wk,-1)),a0=avg(add(wk,-14),add(wk,-8));const diff=a1!=null&&a0!=null?a1-a0:null;
   h+=`<div class="card"><span>Diese Woche</span><b>${wkS.d}/${wkS.n}</b><span>Einheiten erledigt</span></div>`;
   h+=`<div class="card"><span>Technik diese Woche</span><b>${techCount(wk)}</b><span>Einheiten Absitzen & Sternsprung</span></div>`;
-  const tk=kInfo(TODAY);h+=`<div class="card"><span>Heute essen</span><b>${fk(tk.k)}</b><span>kcal Richtwert</span></div></section>`;
+  h+=`</section>`;
   {const rows=[];for(let i=13;i>=0;i--){const d=add(TODAY,-i),c=(S.days[d]||{}).ci,ev=ciEval(c);if(ev)rows.push([d,c,ev])}
    const av=(a,b,f)=>{const v=rows.filter(r=>r[0]>=a&&r[0]<=b).map(f).filter(x=>x>0);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
    const f1=x=>x==null?'–':x.toFixed(1).replace('.',',');
    const tw=[av(wk,TODAY,r=>parseFloat(r[1].h)),av(wk,TODAY,r=>+r[1].e)],lw=[av(add(wk,-7),add(wk,-1),r=>parseFloat(r[1].h)),av(add(wk,-7),add(wk,-1),r=>+r[1].e)];
    h+=`<section><h3>Erholung</h3><div class="card" style="margin-top:10px">${rows.length?`<div class="stat" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px"><div><span class="small muted">Schlaf Ø diese Woche</span><b style="display:block;font:700 28px/1.1 'Barlow Condensed',sans-serif">${f1(tw[0])} h</b><span class="small muted">letzte Woche ${f1(lw[0])} h</span></div><div><span class="small muted">Energie Ø diese Woche</span><b style="display:block;font:700 28px/1.1 'Barlow Condensed',sans-serif">${f1(tw[1])} / 5</b><span class="small muted">letzte Woche ${f1(lw[1])}</span></div></div>${rows.slice().reverse().map(r=>`<div class="wk" style="grid-template-columns:5.5em minmax(0,1fr) 4.5em"><span>${WD[dow(r[0])]} ${pd(r[0]).getDate()}.</span><span class="bar"><i style="width:${r[2].avg/5*100}%;background:${CICOL[r[2].lv]}"></i></span><b>${r[1].h?String(r[1].h).replace('.',',')+' h':'–'}</b></div>`).join('')}<div class="small muted" style="margin-top:6px">Balken = Ø aus Schlaf, Energie, Muskelkater und Kopf. Farbe = Ampel des Tages.</div>`:'<div class="empty" style="border:0">Mach morgens den Check-in im Reiter Heute. Hier siehst du dann Schlaf und Energie der letzten 14 Tage.</div>'}</div></section>`}
-  {const rows=[];for(let i=6;i>=0;i--){const d=add(TODAY,-i),e=(S.days[d]||{}).eaten,k=kInfo(d).k;if(e!=null&&k!=null)rows.push([d,e,k])}
-   const avgE=rows.length?Math.round(rows.reduce((a,r)=>a+r[1],0)/rows.length):null,avgK=rows.length?Math.round(rows.reduce((a,r)=>a+r[2],0)/rows.length):null;
-   if(rows.length)h+=`<section><h3>Essen, letzte 7 Tage</h3><div class="card" style="margin-top:10px"><div class="small" style="margin-bottom:6px">Ø gegessen <b>${avgE.toLocaleString('de-DE')}</b> von Ø <b>${avgK.toLocaleString('de-DE')}</b> kcal Richtwert</div>${rows.map(r=>{const f=Math.min(1.2,r[1]/r[2]);return`<div class="wk"><span>${WD[dow(r[0])]} ${pd(r[0]).getDate()}.</span><span class="bar"><i style="width:${f/1.2*100}%;background:${Math.abs(r[1]-r[2])<=200?'var(--grn)':r[1]<r[2]?'var(--acc)':'var(--blue)'}"></i></span><b>${r[1].toLocaleString('de-DE')}</b></div>`}).join('')}${avgE<avgK-300?'<div class="note" style="margin-top:10px">Du liegst im Schnitt deutlich unter dem Richtwert. Das bremst Erholung und Sprungkraft. Ein zusätzlicher Snack am Tag schließt die Lücke am einfachsten.</div>':''}</div></section>`}
-  h+=`<section><h3>Gewicht (optional)</h3><div class="card" style="margin-top:10px">${ws.length>1?'<div class="fig"><svg id="wfig" role="img" aria-label="Gewichtsverlauf"></svg></div>':''}${diff!=null&&diff<-0.4?'<div class="note">Der Wochenschnitt sinkt deutlich, obwohl du viel trainierst. Iss an Trainingstagen etwas mehr, sonst leidet die Leistung.</div>':''}<div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px"><label class="f" style="flex:1;min-width:120px">Datum<input class="i" type="date" id="wD" value="${TODAY}"></label><label class="f" style="flex:1;min-width:110px">kg<input class="i" id="wK" inputmode="decimal" placeholder="68,5"></label><button class="btn p" data-act="wadd">Eintragen</button></div>${lastW!=null?`<div class="small muted" style="margin-top:6px">Zuletzt ${String(lastW).replace('.',',')} kg. Nur für die Kalorienberechnung, kein Ziel.</div>`:''}</div></section>`;
   {const md=ui.musD||TODAY;h+=`<section><h3>Muskelgruppen</h3><div class="seg" style="margin-top:10px">${[['day','Tag'],['week','Woche']].map(o=>`<button class="${(ui.musM||'week')===o[0]?'on':''}" data-act="musm" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></section>`;
    if((ui.musM||'week')==='day'){h+=`<div style="display:flex;gap:8px;align-items:center;margin-top:12px"><button class="btn" data-act="musp" aria-label="Vortag">${ICO.l}</button><b style="flex:1;text-align:center">${md===TODAY?'Heute':WDL[dow(md)]+', '+fd(md)}</b><button class="btn" data-act="musn" aria-label="Nächster Tag">${ICO.r}</button></div>`+musCard(md,'',1)}
    else h+=musCard(wk,'Diese Woche')+musCard(add(wk,-7),'Letzte Woche')}
@@ -796,15 +784,14 @@ function drawW(){const s=$('#wfig');if(!s)return;const W=s.clientWidth,H=s.clien
 const wro=new ResizeObserver(()=>drawW());
 function vPlan(){
   let h=`<section><div class="card"><p style="margin:0 0 12px">Beschreib die Situation, Claude erstellt daraus einen Plan im gleichen Format. Er ersetzt für diese Tage den normalen Kalender.</p><div class="seg" style="margin-bottom:12px">${['Verletzungspause','Woche ohne Mannschaftstraining','Kurze Pause (1 Woche)','Wiedereinstieg nach Krankheit','Turnierwochenende'].map(t=>`<button data-act="preset" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div><label class="f">Situation<textarea class="i" id="gT" placeholder="z. B. Finger verstaucht, 1 Woche keine Würfe aufs Tor, Beine gehen">${esc(ui.genText)}</textarea></label><div class="grid2" style="margin-top:10px"><label class="f">Start<input class="i" type="date" id="gS" value="${TODAY}"></label><label class="f">Dauer (Tage)<input class="i" type="number" id="gN" min="1" max="28" value="7"></label></div><div class="btns"><button class="btn a" data-act="gen" ${ui.genBusy||!sample?'disabled':''}>${ui.genBusy?'Claude plant …':'Plan erstellen'}</button></div>${sample?'':'<p class="small muted">Die Planung mit Claude ist nur in Claude verfügbar.</p>'}<p class="small muted" style="margin-top:8px">Bei Verletzungen ersetzt der Plan keine Abklärung durch Arzt oder Physio. Trainiere nur schmerzfrei.</p></div></section>`;
-  if(ui.gen){const g=ui.gen;h+=`<section class="prev"><h3>${esc(g.title)}</h3>${g.notes?`<div class="note g">${esc(g.notes)}</div>`:''}${g.days.map(d=>`<div class="cd"><span class="d">${pd(d.date).getDate()}<small>${WD[dow(d.date)]}</small></span><span class="ss"><span style="font-weight:600;width:100%">${esc(d.title)}</span><em>${esc(d.items.map(x=>x.name+(x.sets?' '+x.sets:'')).join(' · ')||'Ruhe')}</em></span><span class="kk"><b>${fk(d.kcal)}</b></span></div>`).join('')}<div class="btns"><button class="btn p" data-act="gapply">Plan übernehmen</button><button class="btn" data-act="gdrop">Verwerfen</button></div></section>`}
+  if(ui.gen){const g=ui.gen;h+=`<section class="prev"><h3>${esc(g.title)}</h3>${g.notes?`<div class="note g">${esc(g.notes)}</div>`:''}${g.days.map(d=>`<div class="cd"><span class="d">${pd(d.date).getDate()}<small>${WD[dow(d.date)]}</small></span><span class="ss"><span style="font-weight:600;width:100%">${esc(d.title)}</span><em>${esc(d.items.map(x=>x.name+(x.sets?' '+x.sets:'')).join(' · ')||'Ruhe')}</em></span><span></span></div>`).join('')}<div class="btns"><button class="btn p" data-act="gapply">Plan übernehmen</button><button class="btn" data-act="gdrop">Verwerfen</button></div></section>`}
   h+=`<section><h3>Aktive eigene Pläne</h3>${S.plans.length?S.plans.map((p,i)=>`<div class="sess"><div class="sh"><span class="tag k-C">P</span><div class="t"><b>${esc(p.title)}</b><span>${fd(p.start)} – ${fd(p.end)}</span></div><button class="btn" data-act="pdel" data-i="${i}">Löschen</button></div></div>`).join(''):'<div class="empty" style="margin-top:10px">Noch keine eigenen Pläne.</div>'}</section>`;
   return h;
 }
 function render(){
   head();
-  $('#main').innerHTML={heute:vHeute,kalender:vKal,mobility:vMob,statistik:vStat,coach:vCoach,essen:vFood}[ui.tab]();
+  $('#main').innerHTML=({heute:vHeute,kalender:vKal,mobility:vMob,statistik:vStat,coach:vCoach}[ui.tab]||vHeute)();
   $('#tabs').innerHTML=TABS.map(t=>`<button class="tab${ui.tab===t[0]?' on':''}" data-act="tab" data-v="${t[0]}" aria-current="${ui.tab===t[0]?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${t[2]}</svg>${t[1]}</button>`).join('');
-  const f=$('#wfig');if(f){wro.disconnect();wro.observe(f);drawW()}
 }
 /* ---------- Claude-Planer ---------- */
 async function generate(){
@@ -812,16 +799,16 @@ async function generate(){
   ui.genText=txt;if(!txt){toast('Beschreib zuerst die Situation.');return}
   if(!sample){toast('Claude ist hier nicht verfügbar.');return}
   ui.genBusy=true;render();
-  const ctx=[];for(let i=0;i<n;i++){const d=add(st,i),p=plan(d);ctx.push(d+' ('+WD[dow(d)]+'): '+(p?p.list.map(e=>sessOf(e).t).join(' + ')+', '+fk(p.kcal)+' kcal':'kein Plan'))}
+  const ctx=[];for(let i=0;i<n;i++){const d=add(st,i),p=plan(d);ctx.push(d+' ('+WD[dow(d)]+'): '+(p?p.list.map(e=>sessOf(e).t).join(' + '):'kein Plan'))}
   const exl=Object.entries(EX).filter(([k,x])=>x[3]).map(([k,x])=>k+'='+x[0]).join('; ');
   const prompt=`Du bist Athletiktrainer. ${CTX}
 Situation: ${txt}
 Zeitraum: ${n} Tage ab ${st}.
 Bisheriger Plan für diese Tage:
 ${ctx.join('\n')}
-Regeln: Kalorien-Richtwert pro Tag 2.300 (Ruhe) bis 2.800 (Spiel), Gym-Tag 2.500–2.600, Eiweiß ca. 120 g. Mindestens ein Ruhetag pro Woche. Schulterplan mindestens zweimal pro Woche, solange nichts dagegen spricht. Bei Verletzung: betroffene Region nicht belasten, nur schmerzfrei, Hinweis auf Arzt/Physio in notes. Nutze bevorzugt diese Übungs-IDs: ${exl}. Für Übungen ohne ID setze "ex":"" und einen klaren deutschen Namen. Sätze im Format "3×8" oder "3×30 s/S".
+Regeln: Mindestens ein Ruhetag pro Woche. Schulterplan mindestens zweimal pro Woche, solange nichts dagegen spricht. Bei Verletzung: betroffene Region nicht belasten, nur schmerzfrei, Hinweis auf Arzt/Physio in notes. Nutze bevorzugt diese Übungs-IDs: ${exl}. Für Übungen ohne ID setze "ex":"" und einen klaren deutschen Namen. Sätze im Format "3×8" oder "3×30 s/S".
 Antworte NUR mit JSON ohne Text davor oder danach:
-{"title":"kurzer Titel","notes":"2–4 Sätze Erklärung","days":[{"date":"YYYY-MM-DD","title":"Name der Einheit oder Ruhe","kcal":2500,"items":[{"ex":"bss","name":"Bulgarian Split Squat","sets":"3×8/S","note":""}]}]}
+{"title":"kurzer Titel","notes":"2–4 Sätze Erklärung","days":[{"date":"YYYY-MM-DD","title":"Name der Einheit oder Ruhe","items":[{"ex":"bss","name":"Bulgarian Split Squat","sets":"3×8/S","note":""}]}]}
 Genau ${n} Tage, lückenlos ab ${st}. Ruhetage mit leerem items-Array.`;
   try{
     const r=await sample(prompt,{modelTier:'default',cache:false});
@@ -847,7 +834,7 @@ document.addEventListener('click',ev=>{
   else if(a==='chk'){const d=dayDoc(ds);d.chk=d.chk||{};const k=b.dataset.k;if(d.chk[k])delete d.chk[k];else d.chk[k]=true;if(d.status==='done'&&!d.chk[k])d.status='';saveDay(ds);render()}
   else if(a==='st'){const d=dayDoc(ds);d.status=b.dataset.v;if(d.status==='done'){const p=plan(ds);d.chk={};p.list.forEach((e,si)=>{if(!isRest(e))itemsOf(e).forEach(it=>d.chk[si+'-'+it.i]=true)})}saveDay(ds);render()}
   else if(a==='move'){const c=b.dataset.c,s=b.dataset.s;const t=dayDoc(c);t.add=(t.add||[]).concat([{s}]);saveDay(c);const d=dayDoc(ds);d.movedTo=c;saveDay(ds);toast('Auf '+fd(c)+' verschoben');render()}
-  else if(a==='xadd'){const sv=$('#xSel').value;const n=$('#xN').value.trim()||(sv&&EX[sv]?EX[sv][0]:'');if(!n){toast('Übung auswählen oder eintippen');return}const d=dayDoc(ds);d.extras=(d.extras||[]).concat([{ex:sv&&EX[sv]&&!$('#xN').value.trim()?sv:'',name:n.slice(0,60),sets:$('#xS').value.trim().slice(0,30),min:Math.min(300,parseInt($('#xM').value)||0),int:$('#xI').value,note:$('#xT').value.trim().slice(0,120)}]);saveDay(ds);toast('Ergänzt');render()}
+  else if(a==='xadd'){const sv=$('#xSel').value;const n=$('#xN').value.trim()||(sv&&EX[sv]?EX[sv][0]:'');if(!n){toast('Übung auswählen oder eintippen');return}const d=dayDoc(ds);d.extras=(d.extras||[]).concat([{ex:sv&&EX[sv]&&!$('#xN').value.trim()?sv:'',name:n.slice(0,60),sets:$('#xS').value.trim().slice(0,30),min:Math.min(300,parseInt($('#xM').value)||0),note:$('#xT').value.trim().slice(0,120)}]);saveDay(ds);toast('Ergänzt');render()}
   else if(a==='eplus'){const i=$('#eIn');i.value=(parseInt(i.value)||0)+(+b.dataset.v)}
   else if(a==='esave'){const v=parseInt(($('#eIn').value||'').replace(/\D/g,''));const d=dayDoc(ds);if(v>0&&v<10000)d.eaten=v;else delete d.eaten;const pv=parseInt(($('#pIn').value||'').replace(/\D/g,''));if(pv>0&&pv<600)d.prot=pv;else delete d.prot;saveDay(ds);toast(v>0?'Gespeichert':'Eintrag gelöscht');render()}
   else if(a==='musm'){ui.musM=b.dataset.v;render()}
