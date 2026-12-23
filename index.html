@@ -357,6 +357,31 @@ so:[[['REG','SA','RA'],2500],[['TEAM'],2600],[['U2'],2600],[['TEAM'],2600],[['SP
 const PHASE={Saison:'',Wiedereinstieg:'Nach der Gehirnerschütterung: bei Kopfschmerzen, Schwindel, Übelkeit oder Lichtempfindlichkeit sofort aufhören. Kein schweres Gewicht, kein Pressatmen. Sprünge erst ab 18.12.',Grundlagen:'Absitzen und Sternsprung: Bewegung sauber lernen. Täglich 5 min Spagat-Dehnung.',Tempo:'Technik jetzt auf Signal mit dem Signal-Trainer. 2 Tage vor dem ersten Handballtraining keine schwere Beineinheit.',Plan:''};
 const MAIN=['kb','bss','rdl','dbp','row1','sp','bbr'];
 const LEG=['U','T','GAME'];
+
+Object.assign(EX,{
+stepup:['Step-Ups','Ein Fuß auf der Box oder Bank, über das vordere Bein hochdrücken, langsam zurück. Kurzhanteln in den Händen.','dumbbell step up','k'],
+rlunge:['Ausfallschritte rückwärts','Großer Schritt nach hinten, hinteres Knie Richtung Boden, über die vordere Ferse zurück. Kurzhanteln oder Kettlebell.','reverse lunge dumbbell','k'],
+llunge:['Seitliche Ausfallschritte mit Gewicht','Kettlebell vor der Brust, weiter Schritt zur Seite, Hüfte nach hinten, zurückdrücken.','lateral lunge goblet','k'],
+hipt:['Hip Thrust','Rücken an der Bank, Langhantel oder Kurzhantel auf der Hüfte, Hüfte kräftig strecken, oben kurz halten.','hip thrust bench','k'],
+sglb:['Glute Bridge einbeinig','Rückenlage, ein Fuß aufgestellt, Hüfte hoch, 1 s halten.','single leg glute bridge','o'],
+nord:['Nordic Curl (assistiert)','Kniend, Füße unter dem Sofa oder von jemandem festgehalten, langsam nach vorne ablassen, mit den Händen abfangen.','assisted nordic hamstring curl','o'],
+wsit:['Wall Sit','Rücken an der Wand, Oberschenkel waagerecht, halten.','wall sit','o'],
+pogo:['Pogo Jumps','Kleine, schnelle Sprünge aus den Sprunggelenken, Knie fast gestreckt.','pogo jumps','j'],
+broad:['Standweitsprung','Beidbeinig so weit wie möglich nach vorne, Landung stehen und 2 s halten.','broad jump stick landing','j'],
+lhs:['Seitsprung einbeinig mit Stand','Einbeinig seitlich über eine Linie springen, stabil landen, 2 s halten.','lateral hop and stick','j'],
+split:['Wechselsprünge','Aus dem Ausfallschritt hochspringen, in der Luft die Beine wechseln.','split jump exercise','j'],
+ibp:['Schrägbankdrücken KH','Bank leicht schräg, Kurzhanteln kontrolliert zur oberen Brust.','incline dumbbell press','k'],
+kbr:['Kettlebell-Rudern','Einarmig vorgebeugt, Kettlebell zur Hüfte ziehen, 1 s halten.','kettlebell row','k'],
+rfly:['Reverse Flys','Vorgebeugt, leichte Kurzhanteln mit leicht gebeugten Armen seitlich heben. Gut für die hintere Schulter.','reverse dumbbell fly','k'],
+bandrow:['Band-Rudern','Band auf Bauchhöhe befestigt, zum Bauch ziehen, Schulterblätter zusammen.','resistance band row','o'],
+hollow:['Hollow Hold','Rückenlage, Arme und Beine gestreckt knapp über dem Boden halten, unterer Rücken bleibt am Boden.','hollow body hold','o'],
+mtc:['Mountain Climbers','Liegestützposition, Knie abwechselnd schnell zur Brust.','mountain climbers','o'],
+deadh:['Toter Käfer mit Band','Wie Dead Bug, dabei ein Band über dem Kopf auf Spannung halten.','dead bug band','o'],
+bandw:['Band-Pallof mit Ausfallschritt','Pallof Press im Halbkniestand oder Ausfallschritt, nicht mitdrehen.','half kneeling pallof press','o']
+});
+Object.assign(MUS,{stepup:'Q G',rlunge:'Q G A',llunge:'A G Q',hipt:'G H',sglb:'G H',nord:'H',wsit:'Q',pogo:'W',broad:'Q G W',lhs:'G A W',split:'Q G',ibp:'B SC TR',kbr:'L BI',rfly:'SC L',bandrow:'L BI',hollow:'R',mtc:'R HB',deadh:'R',bandw:'R'});
+Object.assign(MUS2,{stepup:'H',rlunge:'H R',llunge:'H',hipt:'UR',broad:'H',lhs:'R',ibp:'R',kbr:'SC',rfly:'L',mtc:'SC'});
+
 /* ---------- Helfer ---------- */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -587,8 +612,8 @@ function vHeute(){
       const nm=it.name||(x?x[0]:'Übung');
       const strength=x&&x[3]==='k';
       const passive=x&&x[3]===''&&!it.sets;const pmin=planMin(it.sets),durv=(p.dd.dur||{})[key];
-      const hit=painHit(it.ex,pains),canSw=x&&!['','m'].includes(x[3])&&!['w','wsh'].includes(it.ex);
-      h+=`<div class="row${on?' done':''}">${passive&&isRest(e)?'<span></span>':`<button class="chk${on?' on':''}" data-act="chk" data-k="${key}" aria-pressed="${on}" aria-label="${esc(nm)} erledigt"><i>${ICO.chk}</i></button>`}<div class="nm"><b>${esc(nm)}</b>${it.opt?'<span class="opt">optional</span>':''}${it.sets?` <span class="s">· <strong>${esc(it.sets)}</strong></span>`:''}${it.note?`<div class="s">${esc(it.note)}</div>`:''}${(VAR[it.ex]||it.base)?`<div class="seg vsel">${[['','Beidbeinig'],['1','Einbeinig']].map(o=>`<button class="${(!!it.base)===(o[0]==='1')?'on':''}" data-act="var" data-ex="${it.base||it.ex}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`:''}${pmin!=null&&!isRest(e)?`<div class="setr" style="grid-template-columns:auto minmax(0,7em) auto;margin-top:6px"><span>Gemacht:</span><input inputmode="numeric" aria-label="Dauer ${esc(nm)}" data-dur="${key}" value="${esc(durv??'')}" placeholder="${pmin}"><span class="u">min${durv!=null&&+durv!==pmin?' (geplant '+pmin+')':''}</span></div>`:''}${strength?(()=>{const rc=recW(it,ds);return rc?`<details class="rec"><summary style="${rc.kg!=null?'':'color:var(--acc)'}">${rc.kg!=null?'Ziel: '+String(rc.kg).replace('.',',')+' kg':esc(rc.t)} <span class="muted" style="font-weight:500">· warum?</span></summary><div>${esc(rc.why)}${rc.kg!=null&&!setsOf(p.dd,key).length?` <button class="vid" style="border:0;background:none;padding:0;min-height:0;cursor:pointer" data-act="recset" data-k="${key}" data-v="${rc.kg}" data-n="${nSets(it.sets)}">In alle Sätze übernehmen</button>`:''}</div></details>`+setGrid(it,key,p.dd,rc):setGrid(it,key,p.dd,rc)})():''}${it.orig?`<div class="s">getauscht statt ${esc(EX[it.orig]?EX[it.orig][0]:it.orig)}</div>`:''}${hit?`<div class="s" style="color:var(--acc);font-weight:600">Belastet: ${esc(hit)} – lieber tauschen</div>`:''}${musLine(it.ex)}${(()=>{const q=x&&x[2]?x[2]:(!x&&it.name?it.name+' Übung':'');return q?`<a class="vid" href="${yt(q)}" target="_blank" rel="noopener">${ICO.play} Video</a><a class="vid" href="${gi(q)}" target="_blank" rel="noopener">Bilder</a>`:''})()}${canSw?`<button class="vid" style="border:0;background:none;cursor:pointer;color:${hit?'var(--acc)':'var(--mut)'}" data-act="swopen" data-k="${key}">⇄ Tauschen</button>`:''}${ui.swOpen===key?swapBox(it,key,pains):''}${x&&x[1]?`<details><summary>So geht's</summary><p>${esc(x[1])}</p></details>`:''}</div><span></span></div>`;
+      const hit=painHit(it.ex,pains),canSw=x&&!['','m'].includes(x[3])&&!NOSW.includes(it.orig||it.ex);
+      h+=`<div class="row${on?' done':''}">${passive&&isRest(e)?'<span></span>':`<button class="chk${on?' on':''}" data-act="chk" data-k="${key}" aria-pressed="${on}" aria-label="${esc(nm)} erledigt"><i>${ICO.chk}</i></button>`}<div class="nm"><b>${esc(nm)}</b>${it.opt?'<span class="opt">optional</span>':''}${it.sets?` <span class="s">· <strong>${esc(it.sets)}</strong></span>`:''}${it.note?`<div class="s">${esc(it.note)}</div>`:''}${(VAR[it.ex]||it.base)?`<div class="seg vsel">${[['','Beidbeinig'],['1','Einbeinig']].map(o=>`<button class="${(!!it.base)===(o[0]==='1')?'on':''}" data-act="var" data-ex="${it.base||it.ex}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`:''}${pmin!=null&&!isRest(e)?`<div class="setr" style="grid-template-columns:auto minmax(0,7em) auto;margin-top:6px"><span>Gemacht:</span><input inputmode="numeric" aria-label="Dauer ${esc(nm)}" data-dur="${key}" value="${esc(durv??'')}" placeholder="${pmin}"><span class="u">min${durv!=null&&+durv!==pmin?' (geplant '+pmin+')':''}</span></div>`:''}${strength?(()=>{const rc=recW(it,ds);return rc?`<details class="rec"><summary style="${rc.kg!=null?'':'color:var(--acc)'}">${rc.kg!=null?'Ziel: '+String(rc.kg).replace('.',',')+' kg':esc(rc.t)} <span class="muted" style="font-weight:500">· warum?</span></summary><div>${esc(rc.why)}${rc.kg!=null&&!setsOf(p.dd,key).length?` <button class="vid" style="border:0;background:none;padding:0;min-height:0;cursor:pointer" data-act="recset" data-k="${key}" data-v="${rc.kg}" data-n="${nSets(it.sets)}">In alle Sätze übernehmen</button>`:''}</div></details>`+setGrid(it,key,p.dd,rc):setGrid(it,key,p.dd,rc)})():''}${it.orig?`<div class="s">getauscht statt ${esc(EX[it.orig]?EX[it.orig][0]:it.orig)}</div>`:''}${hit?`<div class="s" style="color:var(--acc);font-weight:600">Belastet: ${esc(hit)} – lieber tauschen</div>`:''}${musLine(it.ex)}${(()=>{const q=x&&x[2]?x[2]:(!x&&it.name?it.name+' Übung':'');return q?`<a class="vid" href="${yt(q)}" target="_blank" rel="noopener">${ICO.play} Video</a><a class="vid" href="${gi(q)}" target="_blank" rel="noopener">Bilder</a>`:''})()}${canSw?`<button class="vid" style="border:0;background:none;cursor:pointer;color:${hit?'var(--acc)':'var(--mut)'}" data-act="swopen" data-k="${key}">⇄ Tauschen</button>`:''}${ui.swOpen===key?swapBox(it,key,pains,ds):''}${x&&x[1]?`<details><summary>So geht's</summary><p>${esc(x[1])}</p></details>`:''}</div><span></span></div>`;
     });
     h+=`</div>`;
   });
@@ -606,12 +631,13 @@ function vHeute(){
 const PR={kopf:['Kopf (Gehirnerschütterung)',[],1],schulter:['Schulter',['SC','B'],0],leiste:['Leiste',['A','HB'],0],knie:['Knie',['Q'],1],achilles:['Achillessehne / Wade',['W'],1],sprung:['Sprunggelenk',['W'],1],hams:['Oberschenkel hinten',['H'],0],ruecken:['Unterer Rücken',['UR'],0],hand:['Hand / Finger',[],0]};
 function activePains(ds){return(S.coach.pains||[]).filter(x=>x.start<=ds&&(!x.end||x.end>=ds))}
 function painHit(ex,pains){if(!pains.length||!EX[ex])return'';const ms=musOf(ex),j=EX[ex][3]==='j';for(const x of pains){const r=PR[x.r];if(!r)continue;if(ms.some(m=>r[1].includes(m))||(r[2]&&j))return r[0]}return''}
-const NOSW=['w','wsh','team','game','walk','rest'];
-function alts(ex,pains){const t=EX[ex];if(!t)return[];const ms=musOf(ex),m2=mus2Of(ex);
-  const pool=Object.keys(EX).filter(k=>k!==ex&&!NOSW.includes(k)&&EX[k][3]&&EX[k][3]!=='m'&&!painHit(k,pains));
+const NOSW=['w','wsh','team','game','walk','rest','abz','abu','hamp','stern','absig','kombi','abwand','sternsig','reak'];
+function planEx(ds){const s=new Set(),p=ds?plan(ds):null;if(p)p.list.forEach((e,si)=>itemsOf(e,ds,si).forEach(it=>{s.add(it.ex);if(it.orig)s.add(it.orig);if(VAR[it.ex])s.add(VAR[it.ex]);if(VARB[it.ex])s.add(VARB[it.ex])}));return s}
+function alts(ex,pains,ds){const t=EX[ex];if(!t)return[];const ms=musOf(ex),m2=mus2Of(ex),used=planEx(ds);
+  const pool=Object.keys(EX).filter(k=>k!==ex&&!used.has(k)&&!NOSW.includes(k)&&EX[k][3]&&EX[k][3]!=='m'&&!painHit(k,pains));
   const sc=k=>{const a=musOf(k),b=mus2Of(k);let v=a.filter(m=>ms.includes(m)).length*3+b.filter(m=>m2.includes(m)||ms.includes(m)).length;if(EX[k][3]===t[3])v+=2;return v};
-  return pool.map(k=>[k,sc(k)]).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0])}
-function swapBox(it,key,pains){const l=alts(it.orig||it.ex,pains);return`<div class="card" style="margin-top:6px;padding:10px"><div class="small muted" style="font-weight:600;margin-bottom:6px">Alternativen mit ähnlichen Muskeln${pains.length?', ohne Belastung der Problemzone':''}</div>${l.length?`<div class="seg">${l.map(k=>`<button data-act="swset" data-k="${key}" data-v="${k}">${esc(EX[k][0])}</button>`).join('')}</div>`:'<div class="small">Keine passende Alternative ohne Belastung. Lass die Übung heute weg.</div>'}${it.orig?`<div class="btns" style="margin-top:8px"><button class="btn" data-act="swreset" data-k="${key}">Zurück zu ${esc(EX[it.orig][0])}</button></div>`:''}</div>`}
+  const r=pool.map(k=>[k,sc(k)]).sort((a,b)=>b[1]-a[1]);let l=r.filter(x=>x[1]>=4);if(l.length<3)l=r.filter(x=>x[1]>=3);return l.slice(0,6).map(x=>x[0])}
+function swapBox(it,key,pains,ds){const l=alts(it.orig||it.ex,pains,ds);return`<div class="card" style="margin-top:6px;padding:10px"><div class="small muted" style="font-weight:600;margin-bottom:6px">Alternativen mit ähnlichen Muskeln${pains.length?', ohne Belastung der Problemzone':''}</div>${l.length?`<div class="seg">${l.map(k=>`<button data-act="swset" data-k="${key}" data-v="${k}">${esc(EX[k][0])}</button>`).join('')}</div>`:'<div class="small">Keine passende Alternative ohne Belastung. Lass die Übung heute weg.</div>'}${it.orig?`<div class="btns" style="margin-top:8px"><button class="btn" data-act="swreset" data-k="${key}">Zurück zu ${esc(EX[it.orig][0])}</button></div>`:''}</div>`}
 const GR=[['kreis','Kreis & Außen'],['rr','Rückraumwürfe'],['sm','Siebenmeter'],['geg','Gegenstöße'],['com','Kommunikation & Abwurf']];
 const CTX='Die Nutzerin ist Handball-Torhüterin, 20 Jahre, 1,76 m, ca. 68,5 kg. Mannschaftstraining Dienstag und Donnerstag, Spiel samstags oder sonntags. Ziele: schnellere und explosivere Beine, stabiler Rumpf, insgesamt besser werden, Absitzen und Sternsprung lernen. Wegen früherer Schulterprobleme mindestens zweimal pro Woche Schulterplan (Liegestütz oder KH-Bankdrücken, Rudern, Face Pulls, Latzug, Butterfly, Schulterdrücken, Bizeps/Trizeps, Seitheben). Mitte Dezember 2026 hatte sie eine Gehirnerschütterung; ihr Physiotherapeut hat das Training freigegeben, bei Beschwerden soll sie sofort aufhören. Meist trainiert sie zuhause (Kurzhanteln, Hantelbank mit Langhantel, Ab Roller, Sprungbox, Battle Rope, Spinningbike, Kettlebells, Stepper, Sprungseil, Medizinbälle, Bosu, Terrabänder, Klimmzugstange, Beinbeuger, Beinstrecker).';
 function vCoach(){const c=ui.coach||'review';
@@ -694,11 +720,11 @@ function vKal(){
 }
 function vMob(){
   let h='';
-  if(ui.mob){const r=MOBR.find(x=>x.id===ui.mob.id),it=r.i[ui.mob.idx],x=EX[it[0]];const nx=r.i[ui.mob.idx+1];
-    h+=`<div class="timer"><div class="small" style="opacity:.8">${esc(r.t)} · Übung ${ui.mob.idx+1} von ${r.i.length}</div><div class="tn" id="tn">${fmt(ui.mob.left)}</div><div><b style="font-size:20px;display:block;overflow-wrap:anywhere">${esc(x[0])}</b><div class="small" style="opacity:.85;overflow-wrap:anywhere">${esc(x[1])}</div></div><div class="bar"><i id="tb" style="width:${100-ui.mob.left/it[1]*100}%"></i></div><div class="small" style="opacity:.75">${nx?'Danach: '+esc(EX[nx[0]][0]):'Letzte Übung'}</div><div class="btns" style="margin-top:0"><button class="btn" data-act="mpause">${ui.mob.run?'Pause':'Weiter'}</button><button class="btn" data-act="mnext">Nächste</button><button class="btn" data-act="mstop">Beenden</button></div></div>`}
+  if(ui.mob){const r=MOBR.find(x=>x.id===ui.mob.id),it=r.i[ui.mob.idx],x=EX[it[0]];const nx=r.i[ui.mob.idx+1];const go=ui.mob.ph==='go';
+    h+=`<div class="timer"><div class="small" style="opacity:.8">${esc(r.t)} · ${go?(ui.mob.idx?'Wechsel · gleich':'Bereit machen · gleich')+' Übung '+(ui.mob.idx+1):'Übung '+(ui.mob.idx+1)} von ${r.i.length}</div><div class="tn" id="tn"${go?' style="color:#ffb27f"':''}>${fmt(ui.mob.left)}</div><div>${go?'<div class="small" style="opacity:.8">Gleich:</div>':''}<b style="font-size:20px;display:block;overflow-wrap:anywhere">${esc(x[0])}</b><div class="small" style="opacity:.85;overflow-wrap:anywhere">${esc(x[1])}</div></div><div class="bar"><i id="tb" style="width:${100-ui.mob.left/ui.mob.tot*100}%;${go?'background:#ffb27f':''}"></i></div><div class="small" style="opacity:.75">${go?'In Position gehen, dann startet die Zeit automatisch.':nx?'Danach '+TRANS+' s Wechsel, dann: '+esc(EX[nx[0]][0]):'Letzte Übung'}</div><div class="btns" style="margin-top:0"><button class="btn" data-act="mpause">${ui.mob.run?'Pause':'Weiter'}</button><button class="btn" data-act="mnext">${go?'Sofort starten':'Nächste'}</button><button class="btn" data-act="mstop">Beenden</button></div></div>`}
   const done=(S.days[TODAY]||{}).mob||[];
   MOBR.forEach(r=>{const tot=r.i.reduce((a,b)=>a+b[1],0);
-    h+=`<div class="sess mob"><div class="sh"><span class="tag k-M">M</span><div class="t"><b>${esc(r.t)}${done.includes(r.id)?'<span class="opt">heute erledigt</span>':''}</b><span>${Math.round(tot/60)} min · ${esc(r.d)}</span></div><button class="btn p" data-act="mstart" data-id="${r.id}">Starten</button></div>`;
+    h+=`<div class="sess mob"><div class="sh"><span class="tag k-M">M</span><div class="t"><b>${esc(r.t)}${done.includes(r.id)?'<span class="opt">heute erledigt</span>':''}</b><span>${Math.round((tot+5+TRANS*(r.i.length-1))/60)} min mit Wechselzeit · ${esc(r.d)}</span></div><button class="btn p" data-act="mstart" data-id="${r.id}">Starten</button></div>`;
     r.i.forEach(it=>{const x=EX[it[0]];h+=`<div class="row" style="grid-template-columns:minmax(0,1fr) auto;padding-left:16px"><div class="nm" style="padding-top:0"><b>${esc(x[0])}</b> <span class="s">· <strong>${it[1]>=60?Math.round(it[1]/6)/10+' min':it[1]+' s'}</strong></span>${musLine(it[0])}${x[2]?` <a class="vid" href="${yt(x[2])}" target="_blank" rel="noopener">${ICO.play} Video</a>`:''}<details><summary>So geht's</summary><p>${esc(x[1])}</p></details></div><span></span></div>`});
     h+=`</div>`});
   h+=`<section><h2>In der Halle</h2><p class="small muted">Für Pausen im Handballtraining, ohne Mitspielerin. Trainingsjacke anlassen, das Training geht vor.</p>
@@ -709,8 +735,9 @@ function vMob(){
 }
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 let mt=null;
-function mobTick(){if(!ui.mob||!ui.mob.run)return;ui.mob.left--;if(ui.mob.left<=0){mobNext();return}const t=$('#tn'),b=$('#tb');const r=MOBR.find(x=>x.id===ui.mob.id);if(t)t.textContent=fmt(ui.mob.left);if(b)b.style.width=(100-ui.mob.left/r.i[ui.mob.idx][1]*100)+'%'}
-function mobNext(){const r=MOBR.find(x=>x.id===ui.mob.id);if(ui.mob.idx+1>=r.i.length){const d=dayDoc(TODAY);d.mob=Array.from(new Set([...(d.mob||[]),r.id]));saveDay(TODAY);ui.mob=null;clearInterval(mt);toast('Mobility erledigt');render();return}ui.mob.idx++;ui.mob.left=r.i[ui.mob.idx][1];render()}
+const TRANS=10;
+function mobTick(){if(!ui.mob||!ui.mob.run)return;ui.mob.left--;if(ui.mob.left<=0){mobNext();return}const t=$('#tn'),b=$('#tb');if(t)t.textContent=fmt(ui.mob.left);if(b)b.style.width=(100-ui.mob.left/ui.mob.tot*100)+'%'}
+function mobNext(){const r=MOBR.find(x=>x.id===ui.mob.id);if(ui.mob.ph==='go'){ui.mob.ph='ex';ui.mob.left=ui.mob.tot=r.i[ui.mob.idx][1];beep();render();return}if(ui.mob.idx+1>=r.i.length){const d=dayDoc(TODAY);d.mob=Array.from(new Set([...(d.mob||[]),r.id]));saveDay(TODAY);ui.mob=null;clearInterval(mt);beep();toast('Mobility erledigt');render();return}ui.mob.idx++;ui.mob.ph='go';ui.mob.left=ui.mob.tot=TRANS;beep();render()}
 function vStat(){
   const wk=mon(TODAY);let h=`<section class="stat">`;
   const wkS=weekStats(wk);
@@ -750,6 +777,8 @@ const PCT=r=>r<=2?.85:r<=3?.82:r<=4?.8:r<=5?.78:r<=6?.75:r<=8?.7:r<=10?.66:r<=12
 function rnd(ex,v){const s=STEP[ex]||2.5;return Math.max(0,Math.round(v/s)*s)}
 const VAR={kb:'kb1',rdl:'slrdl',crs:'crs1',lc:'lc1',le:'le1'};
 const VARB=Object.fromEntries(Object.entries(VAR).map(([a,b])=>[b,a]));
+Object.assign(EXM,{stepup:'leg',rlunge:'leg',llunge:'leg',hipt:'leg',ibp:'vig',kbr:'vig',rfly:'gen'});
+Object.assign(STEP,{stepup:2,rlunge:2,llunge:2,hipt:2.5,ibp:1,kbr:2,rfly:1});
 const nSets=s=>{const m=String(s).match(/^(\d+)\s*×/);return m?Math.min(8,+m[1]):3};
 const tReps=s=>parseInt((String(s).match(/×\s*(\d+)/)||[])[1])||0;
 function setsOf(dd,key){return((dd.sets||{})[key])||[]}
@@ -873,7 +902,7 @@ Leite daraus auf Deutsch, du-Form, ohne Markdown und ohne Überschriften ab: 1 S
   else if(a==='xdel'){const d=dayDoc(ds);d.extras.splice(+b.dataset.i,1);saveDay(ds);render()}
   else if(a==='wadd'){const v=parseFloat(($('#wK').value||'').replace(',','.'));const d=$('#wD').value||TODAY;if(!(v>30&&v<200)){toast('Bitte ein Gewicht in kg eingeben');return}S.weights[d]=Math.round(v*10)/10;saveW();toast('Gespeichert');render()}
   else if(a==='game'){S.settings.game=b.dataset.v;saveSet();render()}
-  else if(a==='mstart'){const r=MOBR.find(x=>x.id===b.dataset.id);ui.mob={id:r.id,idx:0,left:r.i[0][1],run:true};clearInterval(mt);mt=setInterval(mobTick,1000);render();window.scrollTo(0,0)}
+  else if(a==='mstart'){const r=MOBR.find(x=>x.id===b.dataset.id);try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}ui.mob={id:r.id,idx:0,left:5,tot:5,ph:'go',run:true};clearInterval(mt);mt=setInterval(mobTick,1000);render();window.scrollTo(0,0)}
   else if(a==='mpause'){ui.mob.run=!ui.mob.run;render()}
   else if(a==='mnext'){mobNext()}
   else if(a==='mstop'){ui.mob=null;clearInterval(mt);render()}
