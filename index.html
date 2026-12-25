@@ -304,12 +304,13 @@ IL:{t:'Laufband-Intervalle',d:20,k:'A',i:[['tread','8×30 s / 90 s','zügig mit 
 LB:{t:'Laufband',d:20,k:'A',i:[['tread','20 min','zügig mit 8–10 % Steigung oder locker joggen']]},
 MOBS:{t:'Spagat & Beweglichkeit',d:15,k:'M',i:[['mfrog','2×30 s'],['spag','2×30 s'],['mcouch','2×30 s/S'],['mcos','2×8/S']]},
 MOB:{t:'Mobility',d:15,k:'M',i:[['m9090','15 min','Routine im Reiter Mobility']]},
+TOG:{t:'Studio zusammen: Ganzkörper (Halten)',d:70,k:'U',n:'Gleiche Reihenfolge wie im Fußball-Torwart-Plan, dazwischen deine Schulter-Pflichtübungen. Beine mittelschwer, weil am 27. Sternsprünge und am 28. Beine kommen.',i:[['wsh','8 min','gemeinsam aufwärmen, dann 2 Aufwärmsätze Kniebeuge'],['kb','4×5','Langhantel, 2 s Pause unten, mittelschwer'],['rdl','3×6','2 s Halt unter dem Knie'],['dbp','3×8','2 s Pause auf der Brust'],['latz','3×8–10','Latzugmaschine'],['row1','3×10/S'],['fp','3×15','Kabelzug mit Seil'],['fly','3×12','Butterfly-Maschine'],['sp','3×10'],['lat','3×12–15'],['arms','3×12'],['crs1','3×12/S','mit Kurzhantel'],['cop','2×20 s/S','Plank auf der Bank']]},
 TEAM:{t:'Handballtraining',d:90,k:'T',i:[['wsh','5 min','vorher: Schulter mit Band'],['team','']]},
 GAME:{t:'Spiel',d:60,k:'GAME',i:[['game','']]},
 WALK:{t:'Locker bewegen',d:0,k:'R',i:[['walk','']]},
 R:{t:'Ruhetag',d:0,k:'R',i:[['rest','']]}
 };
-const LBL={TEAM:'HB',GAME:'Spiel',WALK:'R',MOB:'M',MOBS:'M',CUSTOM:'P',REG:'A',G2:'A',G3:'A',LOC:'A',I6:'A',I8:'A',I10:'A',IL:'A',LB:'A',TA:'T',TB:'T',TZ:'T',SA:'S·A',SB:'S·B',SBL:'S·B',SL:'S',SF:'S',U:'B',U2:'B',UM:'B',US:'B',UH:'B',UF:'B',SP:'F',RA:'R·A',RB:'R·B',RF:'R',RS:'R',AK:'AK',R:'–'};
+const LBL={TOG:'G',TEAM:'HB',GAME:'Spiel',WALK:'R',MOB:'M',MOBS:'M',CUSTOM:'P',REG:'A',G2:'A',G3:'A',LOC:'A',I6:'A',I8:'A',I10:'A',IL:'A',LB:'A',TA:'T',TB:'T',TZ:'T',SA:'S·A',SB:'S·B',SBL:'S·B',SL:'S',SF:'S',U:'B',U2:'B',UM:'B',US:'B',UH:'B',UF:'B',SP:'F',RA:'R·A',RB:'R·B',RF:'R',RS:'R',AK:'AK',R:'–'};
 const lbl=e=>LBL[e.s]||(e.s.length<=3?e.s:'·');
 const MOBR=[
 {id:'spag',t:'Spagat & Absitzen',d:'Täglich, gern abends',i:[['mfrog',60],['spag',60],['m9090',90],['mcouch',90],['mcos',60],['mpig',90]]},
@@ -337,7 +338,7 @@ const WIN=[
 ['2026-12-22','Grundlagen','Reise',['MOBS',{s:'MOB',note:'Routine „Hüfte & Leiste“ oder „Spagat & Absitzen“ im Reiter Mobility'}],2300],
 ['2026-12-23','Grundlagen','Familie',['IL','TA','RF'],2500],
 ['2026-12-24','Grundlagen','Familie',[{s:'RF',note:'kurz, ca. 25 min mit Spagat'},'MOBS'],null],
-['2026-12-25','Grundlagen','Gym',[{s:'SB',note:'Gym-Variante: Latzug, Butterfly und Face Pulls an Maschine/Kabelzug'},'RB',{s:'I6',note:'auf Laufband oder Rad im Gym'}],2500],
+['2026-12-25','Grundlagen','Studio',['TOG','RB*'],2600],
 ['2026-12-26','Grundlagen','Familie',['LB','MOBS'],null],
 ['2026-12-27','Tempo','Familie',['TB','SF'],2500],
 ['2026-12-28','Tempo','Familie',['UF','RF'],2600],
