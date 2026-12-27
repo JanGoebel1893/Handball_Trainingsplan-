@@ -306,11 +306,12 @@ MOBS:{t:'Spagat & Beweglichkeit',d:15,k:'M',i:[['mfrog','2×30 s'],['spag','2×3
 MOB:{t:'Mobility',d:15,k:'M',i:[['m9090','15 min','Routine im Reiter Mobility']]},
 TOG:{t:'Studio zusammen: Ganzkörper (Halten)',d:70,k:'U',n:'Gleiche Reihenfolge wie im Fußball-Torwart-Plan, dazwischen deine Schulter-Pflichtübungen. Beine mittelschwer, weil am 27. Sternsprünge und am 28. Beine kommen.',i:[['wsh','8 min','gemeinsam aufwärmen, dann 2 Aufwärmsätze Kniebeuge'],['kb','4×5','Langhantel, 2 s Pause unten, mittelschwer'],['rdl','3×6','2 s Halt unter dem Knie'],['dbp','3×8','2 s Pause auf der Brust'],['latz','3×8–10','Latzugmaschine'],['row1','3×10/S'],['fp','3×15','Kabelzug mit Seil'],['fly','3×12','Butterfly-Maschine'],['sp','3×10'],['lat','3×12–15'],['arms','3×12'],['crs1','3×12/S','mit Kurzhantel'],['cop','2×20 s/S','Plank auf der Bank']]},
 TEAM:{t:'Handballtraining',d:90,k:'T',i:[['wsh','5 min','vorher: Schulter mit Band'],['team','']]},
+TURN:{t:'Turnier',d:120,k:'GAME',n:'Zwischen den Spielen warm bleiben (Jacke an), trinken und kleine Snacks wie Banane oder Brot. Vor jedem Spiel 5 min Schulter mit Band und ein paar schnelle Seitschritte. Nach dem letzten Spiel locker auslaufen.',i:[['bpa','vor jedem Spiel','plus Außenrotation mit Band'],['game','','mehrere Spiele']]},
 GAME:{t:'Spiel',d:60,k:'GAME',i:[['game','']]},
 WALK:{t:'Locker bewegen',d:0,k:'R',i:[['walk','']]},
 R:{t:'Ruhetag',d:0,k:'R',i:[['rest','']]}
 };
-const LBL={TOG:'G',TEAM:'HB',GAME:'Spiel',WALK:'R',MOB:'M',MOBS:'M',CUSTOM:'P',REG:'A',G2:'A',G3:'A',LOC:'A',I6:'A',I8:'A',I10:'A',IL:'A',LB:'A',TA:'T',TB:'T',TZ:'T',SA:'S·A',SB:'S·B',SBL:'S·B',SL:'S',SF:'S',U:'B',U2:'B',UM:'B',US:'B',UH:'B',UF:'B',SP:'F',RA:'R·A',RB:'R·B',RF:'R',RS:'R',AK:'AK',R:'–'};
+const LBL={TURN:'Tur',TOG:'G',TEAM:'HB',GAME:'Spiel',WALK:'R',MOB:'M',MOBS:'M',CUSTOM:'P',REG:'A',G2:'A',G3:'A',LOC:'A',I6:'A',I8:'A',I10:'A',IL:'A',LB:'A',TA:'T',TB:'T',TZ:'T',SA:'S·A',SB:'S·B',SBL:'S·B',SL:'S',SF:'S',U:'B',U2:'B',UM:'B',US:'B',UH:'B',UF:'B',SP:'F',RA:'R·A',RB:'R·B',RF:'R',RS:'R',AK:'AK',R:'–'};
 const lbl=e=>LBL[e.s]||(e.s.length<=3?e.s:'·');
 const MOBR=[
 {id:'spag',t:'Spagat & Absitzen',d:'Täglich, gern abends',i:[['mfrog',60],['spag',60],['m9090',90],['mcouch',90],['mcos',60],['mpig',90]]},
@@ -347,10 +348,17 @@ const WIN=[
 ['2026-12-31','Tempo','Zuhause',['I10','RA'],2400],
 ['2027-01-01','Tempo','Zuhause',['R'],null],
 ['2027-01-02','Tempo','Zuhause',['US'],2600],
-['2027-01-03','Tempo','Zuhause',['TB',{s:'SA',note:'leichtes Gewicht'}],2500]
+['2027-01-03','Tempo','Zuhause',['TB',{s:'SA',note:'leichtes Gewicht'}],2500],
+['2027-01-04','Saison','Halle',[{s:'TEAM',note:'eher athletisch und spielerisch. Erstes Training mit Würfen nach der Gehirnerschütterung: vorher mit Arzt oder Physio abklären'}],2600],
+['2027-01-05','Saison','Zuhause',[{s:'SA',note:'Beine heute frei, morgen ist Turnier'},'RA'],2500],
+['2027-01-06','Saison','Turnier',['AK','TURN'],2800],
+['2027-01-07','Saison','Halle',['REG*',{s:'TEAM',note:'eher athletisch und spielerisch, nach dem Turnier auf den Körper hören'}],2600],
+['2027-01-08','Saison','Zuhause',['R','MOB*'],2300],
+['2027-01-09','Saison','Halle',['AK','GAME'],2800],
+['2027-01-10','Saison','Zuhause',['REG',{s:'SB',note:'ca. 70 % der normalen Gewichte'}],2400]
 ];
 const WMAP={};WIN.forEach(r=>WMAP[r[0]]=r);
-const SEASON_START='2027-01-04';
+const SEASON_START='2027-01-11';
 const SEAS={
 sa:[[['U'],2600],[['TEAM'],2600],[['SP','SA','RB'],2500],[['TEAM'],2600],[['R','MOB*'],2300],[['AK','GAME'],2800],[['REG',{s:'SB',note:'ca. 70 % der normalen Gewichte'}],2400]],
 so:[[['REG','SA','RA'],2500],[['TEAM'],2600],[['U2'],2600],[['TEAM'],2600],[['SP','SB','RB'],2500],[['R','MOB*'],2300],[['AK','GAME'],2800]]
@@ -706,7 +714,7 @@ function vFood(){const ds=ui.date,p=plan(ds),c=ui.food||'tag';
   h+=`<section>${['B','L','D'].map(s=>`<h3 style="margin-top:16px">${{B:'Frühstück',L:'Mittag',D:'Abendessen'}[s]}</h3>`+ML[s].map(m=>`<div class="sess"><div class="sh"><div class="t"><b>${esc(m.n)}</b><span>${mealBase(m)} kcal · ${m.i.reduce((a,x)=>a+x[4],0)} g Eiweiß (Grundportion)</span></div></div><div class="row" style="grid-template-columns:1fr;padding-left:16px"><div class="small">${m.i.map(x=>`${fmtQ(x[1],x[2])} ${esc(x[0])}`).join(' · ')}<div class="muted" style="margin-top:4px">${esc(m.p)}</div></div></div></div>`).join('')).join('')}<p class="small muted" style="margin-top:10px">Nährwerte sind Durchschnittswerte. Der Essensplan passt die Mengen an den Tagesrichtwert an.</p></section>`;
   return h}
 function vKal(){
-  let h=`<section><div class="card"><h3 style="font-size:20px">Saison ab 4.1.</h3><p class="small muted" style="margin:4px 0 10px">Training Dienstag und Donnerstag. Wähle den Spieltag, Gym, Schulterplan, Technik und Ruhetag verteilt die App passend.</p><div class="seg">${[['sa','Spiel am Samstag'],['so','Spiel am Sonntag']].map(o=>`<button class="${(S.settings.game||'sa')===o[0]?'on':''}" data-act="game" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><div class="card" style="margin-top:12px;background:var(--bg)"><div class="small muted" style="font-weight:600;margin-bottom:6px">So sieht deine Saisonwoche aus</div>${seasonWeek().map((x,i)=>`<div class="wk" style="grid-template-columns:2.2em minmax(0,1fr)"><b style="text-align:left">${WD[i]}</b><span class="small">${x.list.map(e=>{const n=norm(e);return esc(SES[n.s].t)+(n.opt?' (optional)':'')}).join(' + ')}</span></div>`).join('')}<div class="small muted" style="margin-top:6px">Wechselt der Spieltag von Sonntag auf Samstag, kommt der Schulterplan B in der Woche verkürzt nach der Beineinheit dran.</div></div></div></section>`;
+  let h=`<section><div class="card"><h3 style="font-size:20px">Saison ab 11.1.</h3><p class="small muted" style="margin:4px 0 10px">Training Dienstag und Donnerstag. Wähle den Spieltag, Gym, Schulterplan, Technik und Ruhetag verteilt die App passend.</p><div class="seg">${[['sa','Spiel am Samstag'],['so','Spiel am Sonntag']].map(o=>`<button class="${(S.settings.game||'sa')===o[0]?'on':''}" data-act="game" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><div class="card" style="margin-top:12px;background:var(--bg)"><div class="small muted" style="font-weight:600;margin-bottom:6px">So sieht deine Saisonwoche aus</div>${seasonWeek().map((x,i)=>`<div class="wk" style="grid-template-columns:2.2em minmax(0,1fr)"><b style="text-align:left">${WD[i]}</b><span class="small">${x.list.map(e=>{const n=norm(e);return esc(SES[n.s].t)+(n.opt?' (optional)':'')}).join(' + ')}</span></div>`).join('')}<div class="small muted" style="margin-top:6px">Wechselt der Spieltag von Sonntag auf Samstag, kommt der Schulterplan B in der Woche verkürzt nach der Beineinheit dran.</div></div></div></section>`;
   let start=add(mon(TODAY),-7);if(start<'2026-12-07')start='2026-12-07';
   let end=add(mon(TODAY),7*6);if(end<'2027-01-18')end='2027-01-18';
   for(let w=start;w<end;w=add(w,7)){
