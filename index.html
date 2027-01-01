@@ -649,22 +649,18 @@ wT:['Beine aufwärmen für Technik','5 min Rad oder Seilspringen, 10 seitliche A
 abn:['Absitzen in zügigem Tempo','Wie in Zeitlupe, aber zügig runter und sofort wieder hoch. Sauber vor schnell: Knie in Fußrichtung, Oberkörper aufrecht.','handball goalkeeper split save','o'],
 stT:['Sternsprung-Technik langsam','Aus dem Stand kleine Sprünge, in der Luft Arme und Beine kontrolliert zum X öffnen, vor der Landung schließen, weich in der Grundstellung landen. Form vor Höhe.','handball goalkeeper star jump technique','j']});
 Object.assign(MUS,{wT:'',abn:'A G Q',stT:'Q G A'});
-const TLV={ab:['Zeitlupe','zügiges Tempo','auf Signal','Signal + Ball blocken'],st:['kontrolliert','explosiv','auf Signal','Kombi mit Absitzen']};
-const TSTEP={ab:[[['abz','2×5/S','etwas tiefer als beim Start'],['abu','3×4/S']],[['abn','3×5/S'],['abu','3×4/S','schnell, ohne Hände']],[['absig','4×4','Signal-Trainer oben']],[['absig','3×4','Signal-Trainer oben'],['abwand','3×6']]],
- st:[[['hamp','2×10','kontrolliert, maximal weit'],['stT','2×3']],[['stern','4×3','explosiv']],[['sternsig','4×3','Signal-Trainer oben']],[['kombi','3×3'],['sternsig','3×3']]]};
-function techBase(ds){let ab=1,st=1;Object.keys(S.days).filter(d=>d<ds).sort().forEach(d=>{const t=(S.days[d]||{}).tech;if(t&&t.lab)ab=t.lab;if(t&&t.lst)st=t.lst});return{ab,st}}
+const TLV={ab:['Zeitlupe','zügiges Tempo','auf Signal','Signal + Ball blocken']};
+const TSTEP={ab:[[['abz','3×5/S','langsam, Knie in Fußrichtung'],['abu','3×4/S','langsam, ohne Hände']],[['abn','3×5/S'],['abu','3×4/S','schnell, ohne Hände']],[['absig','4×4','Signal-Trainer oben']],[['absig','3×4','Signal-Trainer oben'],['abwand','3×6']]]};
+function techBase(ds){let ab=1;Object.keys(S.days).filter(d=>d<ds).sort().forEach(d=>{const t=(S.days[d]||{}).tech;if(t&&t.lab)ab=t.lab});return{ab}}
 const tNext=(l,r)=>r>=4?Math.min(4,l+1):r<=2?Math.max(1,l-1):l;
 function techWarm(ds,si){const p=ds?plan(ds):null;if(!p||si==null)return false;return p.list.slice(0,si).some((x,i)=>!(p.dd.moved||{})[i]&&!x.opt&&(['TEAM','REG','LOC','G2','G3','I6','I8','I10','IL','LB'].includes(x.s)||['U','P'].includes((SES[x.s]||{}).k)))}
-function techSess(ds,si){const warm=techWarm(ds,si),i=[];if(!warm)i.push(['wT','5–8 min','deine Beine sind heute noch nicht warm']);
-  i.push(['spag','2×30 s','Froschdehnung, tiefe seitliche Ausfallschritte, Seitspagat aktiv','Dehnen'],['abz','2×4/S','langsam, Knie in Fußrichtung'],['stT','2×3','Form vor Höhe']);
-  const nb=i.length,t=ds?(S.days[ds]||{}).tech:null;let sig=false;
-  if(t&&t.lab&&t.lst){TSTEP.ab[t.lab-1].forEach(x=>i.push(x));TSTEP.st[t.lst-1].forEach(x=>i.push(x));sig=t.lab>=3||t.lst>=3}
-  return{t:'Technik: Absitzen & Sternsprung',d:20,k:'TE',sig,nb,n:(warm?'Beine sind durch die Einheit davor schon warm. ':'')+'Erst die Grundlagen, dann bewerten. Die Steigerung passt sich an deine Bewertung an. Nur auf Matte oder Teppich, mit Knieschonern.',i}}
-function techCard(ds,si){const t=(S.days[ds]||{}).tech||{},b=techBase(ds);
-  const row=(q,lb)=>`<div style="margin-top:8px"><div class="small" style="display:flex;justify-content:space-between;gap:8px"><b>${lb}</b><span class="muted">1 klappt noch nicht · 5 sauber und sicher</span></div><div class="seg" style="margin-top:4px;flex-wrap:nowrap">${[1,2,3,4,5].map(n=>`<button style="flex:1;padding:0" class="${+t[q]===n?'on':''}" data-act="trate" data-q="${q}" data-v="${n}" data-i="${si}">${n}</button>`).join('')}</div></div>`;
-  let h=`<div class="row" style="grid-template-columns:1fr;padding:12px 16px"><div><b>Wie gut hat es geklappt?</b><div class="small muted">Nach den Grundlagen bewerten. Stand bisher: Absitzen ${esc(TLV.ab[b.ab-1])}, Sternsprung ${esc(TLV.st[b.st-1])}.</div>${row('ab','Absitzen')}${row('st','Sternsprung')}`;
-  if(t.lab&&t.lst){const msg=(k,base,lv,lb)=>`${lb}: ${lv>base?'Steigerung auf':lv<base?'Zurück auf':'Bleibt bei'} „${TLV[k][lv-1]}“`;h+=`<div class="note g" style="margin-top:10px">${msg('ab',b.ab,t.lab,'Absitzen')}<br>${msg('st',b.st,t.lst,'Sternsprung')}<br><span class="small">Die Übungen dazu stehen direkt hier drunter unter „Steigerung heute“. Nächstes Mal geht es von hier weiter.</span></div>`}
-  else h+=`<div class="small muted" style="margin-top:8px">Ab 4 geht es eine Stufe hoch, bei 3 bleibt sie, bei 1–2 geht es eine Stufe zurück.</div>`;
+function techSess(ds,si){const warm=techWarm(ds,si),lv=ds?techBase(ds).ab:1,i=[];if(!warm)i.push(['wT','5–8 min','deine Beine sind heute noch nicht warm']);
+  i.push(['spag','2×30 s','Froschdehnung, tiefe seitliche Ausfallschritte, Seitspagat aktiv','Dehnen']);TSTEP.ab[lv-1].forEach(x=>i.push(x));
+  return{t:'Technik: Absitzen',d:15,k:'TE',sig:lv>=3,nb:i.length,n:(warm?'Beine sind durch die Einheit davor schon warm. ':'')+'Stufe '+lv+' von 4: '+TLV.ab[lv-1]+'. Am Ende bewerten, danach passt die App das nächste Mal an. Nur auf Matte oder Teppich, mit Knieschonern.',i}}
+function techCard(ds,si){const t=(S.days[ds]||{}).tech||{},b=techBase(ds).ab;
+  let h=`<div class="row" style="grid-template-columns:1fr;padding:12px 16px"><div><b>Wie gut hat das Absitzen geklappt?</b><div class="small muted">Heute Stufe ${b}: ${esc(TLV.ab[b-1])}. 1 klappt noch nicht · 5 sauber und sicher</div><div class="seg" style="margin-top:8px;flex-wrap:nowrap">${[1,2,3,4,5].map(n=>`<button style="flex:1;padding:0" class="${+t.ab===n?'on':''}" data-act="trate" data-q="ab" data-v="${n}" data-i="${si}">${n}</button>`).join('')}</div>`;
+  if(t.lab){const lv=t.lab;h+=`<div class="note g" style="margin-top:10px">Nächstes Mal: ${lv>b?'Steigerung auf':lv<b?'zurück auf':'bleibt bei'} Stufe ${lv} („${esc(TLV.ab[lv-1])}“).</div>`}
+  else h+=`<div class="small muted" style="margin-top:8px">Ab 4 geht es beim nächsten Mal eine Stufe hoch, bei 3 bleibt sie, bei 1–2 geht es eine Stufe zurück.</div>`;
   return h+'</div></div>'}
 /* ---------- Verschieben ---------- */
 const NOMV=['TEAM','GAME','TURN'];
@@ -904,7 +900,7 @@ document.addEventListener('click',ev=>{
   else if(a==='today'){ui.date=TODAY;ui.tab='heute';render()}
   else if(a==='go'){ui.date=b.dataset.d;sigStop();render()}
   else if(a==='open'){ui.date=b.dataset.d;ui.tab='heute';render();window.scrollTo(0,0)}
-  else if(a==='trate'){const d=dayDoc(ds),si=+b.dataset.i;d.tech=Object.assign({},d.tech||{});d.tech[b.dataset.q]=+b.dataset.v;const bs=techBase(ds);if(d.tech.ab&&d.tech.st){d.tech.lab=tNext(bs.ab,d.tech.ab);d.tech.lst=tNext(bs.st,d.tech.st)}const nb=techSess(ds,si).nb;if(d.chk){d.chk=Object.assign({},d.chk);Object.keys(d.chk).forEach(k=>{const[a1,b1]=k.split('-').map(Number);if(a1===si&&b1>=nb)delete d.chk[k]})}saveDay(ds);render()}
+  else if(a==='trate'){const d=dayDoc(ds);d.tech=Object.assign({},d.tech||{});d.tech.ab=+b.dataset.v;d.tech.lab=tNext(techBase(ds).ab,d.tech.ab);saveDay(ds);render()}
   else if(a==='mvopen'){ui.mvOpen=ui.mvOpen===b.dataset.k?null:b.dataset.k;render()}
   else if(a==='mvto'){const si=+b.dataset.i,to=b.dataset.d,p=plan(ds),e=p&&p.list[si];if(!e)return;const mid=Date.now().toString(36);const it={s:e.s,note:[e.note,'verschoben vom '+fd(ds)].filter(Boolean).join(' · '),mid,from:ds};if(e.s==='CUSTOM'){it.title=e.title;it.items=e.items}if(e.nj)it.nj=1;const t=dayDoc(to);t.add=(t.add||[]).concat([it]);saveDay(to);const d=dayDoc(ds);d.moved=Object.assign({},d.moved||{});d.moved[si]={to,mid};saveDay(ds);ui.mvOpen=null;toast('Auf '+WDL[dow(to)]+', '+fd(to)+' verschoben');render()}
   else if(a==='mvback'){const si=b.dataset.i,d=dayDoc(ds),m=(d.moved||{})[si];if(m){const t=dayDoc(m.to);t.add=(t.add||[]).filter(x=>x.mid!==m.mid);saveDay(m.to);d.moved=Object.assign({},d.moved);delete d.moved[si];saveDay(ds);toast('Zurückgeholt')}render()}
@@ -976,7 +972,7 @@ function dayCheck(){const t=ymd(new Date());if(t!==TODAY){const was=ui.date===TO
 setInterval(dayCheck,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()});window.addEventListener('focus',dayCheck);window.addEventListener('pageshow',dayCheck);
 loadLocal();render();initStore();
 /* Update-Check: neue Version auf GitHub erkennen */
-const APPV='2027-01-01a';
+const APPV='2027-01-01b';
 function vcheck(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==APPV&&!document.getElementById('upd')){const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:50;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px';const t=document.createElement('span');t.textContent='Neue Version verfügbar';const b=document.createElement('button');b.className='btn a';b.style.cssText='min-height:40px;margin:0';b.textContent='Jetzt laden';b.onclick=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v));d.append(t,b);document.body.append(d)}}).catch(()=>{})}
 vcheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)vcheck()});
 }
