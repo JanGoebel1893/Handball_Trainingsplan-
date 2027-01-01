@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Torhüterin Trainingsplan</title>
 <meta name="claude:search" content="Trainings-App für eine Handball-Torhüterin im Stil einer Vereins-Athleten-App: Tageskarte mit Fortschrittsring, abhakbare Übungen mit Sätzen und Gewichten, Kalender für Winterpause und Saison, Mobility mit Timer, Statistik und ein Coach mit Rückblick. Enthält Schulterplan, Beinkraft, Rumpf, Technik für Absitzen und Sternsprung mit Signal-Trainer und Ideen für Pausen im Hallentraining. Kopfband in Hallenblau mit weißen Spielfeldlinien, orangem Hallenboden-Rand und Handball-Symbol.">
@@ -974,6 +975,10 @@ const hv=(location.hash||'').slice(1);if(TABS.some(t=>t[0]===hv))ui.tab=hv;
 function dayCheck(){const t=ymd(new Date());if(t!==TODAY){const was=ui.date===TODAY;TODAY=t;if(was)ui.date=t;render()}}
 setInterval(dayCheck,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()});window.addEventListener('focus',dayCheck);window.addEventListener('pageshow',dayCheck);
 loadLocal();render();initStore();
+/* Update-Check: neue Version auf GitHub erkennen */
+const APPV='2027-01-01a';
+function vcheck(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==APPV&&!document.getElementById('upd')){const d=document.createElement('div');d.id='upd';d.style.cssText='position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:50;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px';const t=document.createElement('span');t.textContent='Neue Version verfügbar';const b=document.createElement('button');b.className='btn a';b.style.cssText='min-height:40px;margin:0';b.textContent='Jetzt laden';b.onclick=()=>location.replace(location.pathname+'?v='+encodeURIComponent(j.v));d.append(t,b);document.body.append(d)}}).catch(()=>{})}
+vcheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)vcheck()});
 }
 </script>
 </body>
